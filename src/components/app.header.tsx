@@ -66,9 +66,9 @@ const AppHeader = (props: IProps) => {
         </nav>
 
         <div className="flex items-center gap-4 z-20">
-          <Link href="#contact" className="hidden md:flex items-center gap-2 text-red-600">
+          <Link href="tel:0388700628" className="hidden md:flex items-center gap-2 text-red-600">
             <Phone size={18} />
-            <span className="font-medium">0123 456 789</span>
+            <span className="font-medium">0388700628</span>
           </Link>
 
           {/* Mobile menu button */}
@@ -130,7 +130,7 @@ const AppHeader = (props: IProps) => {
                   onClick={() => setIsMenuOpen(false)}
                 >
                   <Phone size={18} />
-                  <span>0123 456 789</span>
+                  <span>0388700628</span>
                 </Link>
               </div>
             </div>

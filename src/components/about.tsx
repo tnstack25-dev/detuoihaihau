@@ -65,7 +65,7 @@ const About = (props: IProps) => {
           >
             <div className="relative h-80 md:h-[400px] rounded-2xl overflow-hidden shadow-xl">
               <Image
-                src="http://localhost:3000/images/img1.jpg"
+                src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/images/hero.webp`}
                 alt="Cửa hàng thịt tươi sống"
                 fill
                 className="object-cover"
@@ -95,9 +95,9 @@ const About = (props: IProps) => {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <h3 className="text-2xl font-semibold">Cửa hàng thịt tươi sống chất lượng cao</h3>
+            <h3 className="text-2xl font-semibold">Cửa hàng thịt dê tươi sống chất lượng cao</h3>
             <p className="text-gray-600">
-              Với hơn 10 năm kinh nghiệm trong ngành, chúng tôi tự hào là địa chỉ tin cậy cung cấp các loại thịt
+              Với hơn 10 năm kinh nghiệm trong ngành, chúng tôi tự hào là địa chỉ tin cậy cung cấp thịt dê
               tươi sống chất lượng cao cho người tiêu dùng.
             </p>
             <p className="text-gray-600">

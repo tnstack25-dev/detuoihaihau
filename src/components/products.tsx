@@ -1,56 +1,15 @@
 import { useScrollAnimation } from '@/hooks/useScrollAnimation'
-import { ProductItem } from "@/interfaces/interfaces"
 import { ChevronRight, Heart, ShoppingCart } from "lucide-react"
 import { motion } from "framer-motion"
 import Image from "next/image"
 import Link from "next/link"
+import { products } from '@/utils/product.mock'
 
+interface IProps {
+  sectionRefs: SectionRefs
+}
 
-const products: ProductItem[] = [
-  {
-    name: "Thịt bò tươi",
-    description: "Thịt bò tươi ngon, mềm, nhiều dinh dưỡng, phù hợp cho nhiều món ăn.",
-    image: "http://localhost:3000/images/img1.jpg",
-    price: "Liên hệ báo giá",
-    badge: "Bán chạy",
-  },
-  {
-    name: "Thịt heo tươi",
-    description: "Thịt heo tươi ngon, đảm bảo vệ sinh, phù hợp cho nhiều món ăn hàng ngày.",
-    image: "http://localhost:3000/images/img1.jpg",
-    price: "Liên hệ báo giá",
-    badge: "Mới",
-  },
-  {
-    name: "Thịt gà tươi",
-    description: "Thịt gà tươi ngon, thơm ngọt, giàu protein, dễ chế biến thành nhiều món.",
-    image: "http://localhost:3000/images/img1.jpg",
-    price: "Liên hệ báo giá",
-  },
-  {
-    name: "Thịt cừu",
-    description: "Thịt cừu tươi ngon, thơm ngọt, giàu dinh dưỡng, phù hợp cho các món nướng.",
-    image: "http://localhost:3000/images/img1.jpg",
-    price: "Liên hệ báo giá",
-  },
-  {
-    name: "Thịt dê",
-    description: "Thịt dê tươi ngon, thơm ngọt, giàu dinh dưỡng, phù hợp cho các món lẩu.",
-    image: "http://localhost:3000/images/img1.jpg",
-    price: "Liên hệ báo giá",
-    badge: "Đặc biệt",
-  },
-  {
-    name: "Thịt bò Wagyu",
-    description: "Thịt bò Wagyu cao cấp, vân mỡ đẹp, thơm ngon, mềm, phù hợp cho các món nướng.",
-    image: "http://localhost:3000/images/img1.jpg",
-    price: "Liên hệ báo giá",
-    badge: "Cao cấp",
-  },
-]
-
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-const Products = (props: any) => {
+const Products = (props: IProps) => {
   const { sectionRefs } = props
   const scrollAnimation = useScrollAnimation()
   const { ref } = scrollAnimation
@@ -97,10 +56,14 @@ const Products = (props: any) => {
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
         >
-          {["Tất cả", "Thịt bò", "Thịt heo", "Thịt gà", "Thịt cừu"].map((category, index) => (
+          {["Tất cả", "Thịt dê tươi", "Thịt dê quay", "Khác"].map((category, index) => (
             <motion.button
               key={category}
-              className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${index === 0 ? "bg-red-600 text-white" : "bg-gray-100 text-gray-700 hover:bg-gray-200"}`}
+              className={`
+                px-4 py-2 rounded-full text-sm font-medium transition-all
+                ${index === 0 ? "bg-red-600 text-white" : "bg-gray-100 text-gray-700 hover:bg-gray-200"}
+                cursor-pointer
+              `}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
@@ -126,7 +89,7 @@ const Products = (props: any) => {
             >
               <div className="relative h-56 overflow-hidden">
                 <Image
-                  src={product.image || "http://localhost:3000/images/img1.jpg"}
+                  src={product.image || `${process.env.NEXT_PUBLIC_IMAGE_URL}/images/img1.jpg`}
                   alt={product.name}
                   fill
                   className="object-cover transition-transform duration-500 group-hover:scale-110"
@@ -159,9 +122,9 @@ const Products = (props: any) => {
                 <h3 className="text-xl font-semibold mb-2">{product.name}</h3>
                 <p className="text-gray-600 mb-4 text-sm">{product.description}</p>
                 <div className="flex justify-between items-center">
-                  <span className="text-red-600 font-semibold">{product.price}</span>
+                  <span className="text-red-600 font-semibold hover:cursor-pointer">{product.price}</span>
                   <motion.button
-                    className="p-2 rounded-full bg-red-50 text-red-600 hover:bg-red-100"
+                    className="p-2 rounded-full bg-red-50 text-red-600 hover:bg-red-100 hover:cursor-pointer"
                     whileHover={{ scale: 1.1 }}
                     whileTap={{ scale: 0.9 }}
                   >
