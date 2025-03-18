@@ -1,25 +1,8 @@
 import { useScrollAnimation } from '@/hooks/useScrollAnimation'
-import { ContactItem } from "@/interfaces/interfaces"
-import { Clock, MapPin, Phone } from "lucide-react"
+import { contactItems } from '@/utils/contact.mock'
 import { motion } from "framer-motion"
 
-const contactItems: ContactItem[] = [
-  {
-    icon: <MapPin className="text-red-600" size={24} />,
-    title: "Địa chỉ",
-    content: "123 Đường ABC, Quận XYZ, Thành phố HCM",
-  },
-  {
-    icon: <Phone className="text-red-600" size={24} />,
-    title: "Điện thoại",
-    content: "0123 456 789",
-  },
-  {
-    icon: <Clock   className="text-red-600" size={24} />,
-    title: "Giờ mở cửa",
-    content: "Thứ 2 - Chủ nhật: 6:00 - 20:00",
-  },
-]
+
 
 interface IProps {
   sectionRefs: SectionRefs

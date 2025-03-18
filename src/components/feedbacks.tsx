@@ -1,32 +1,10 @@
 import { useScrollAnimation } from '@/hooks/useScrollAnimation'
-import { TestimonialItem } from "@/interfaces/interfaces"
+import { testimonials } from '@/utils/feedbacks.mock'
 import { motion } from "framer-motion"
 import { Star } from "lucide-react"
 import Image from "next/image"
 
-const testimonials: TestimonialItem[] = [
-  {
-    comment:
-      "Thịt tươi ngon, chất lượng cao. Tôi rất hài lòng với dịch vụ của cửa hàng. Nhân viên nhiệt tình, giao hàng nhanh chóng.",
-    name: "Nguyễn Văn A",
-    role: "Khách hàng thường xuyên",
-    avatar: "http://localhost:3000/images/img1.jpg",
-  },
-  {
-    comment:
-      "Đã mua thịt ở đây nhiều lần và luôn hài lòng với chất lượng. Thịt tươi ngon, giá cả hợp lý, dịch vụ tốt.",
-    name: "Trần Thị B",
-    role: "Chủ nhà hàng",
-    avatar: "http://localhost:3000/images/img1.jpg",
-  },
-  {
-    comment:
-      "Cửa hàng có nhiều loại thịt đa dạng, chất lượng tốt. Nhân viên tư vấn nhiệt tình, giúp tôi chọn được loại thịt phù hợp.",
-    name: "Lê Văn C",
-    role: "Đầu bếp",
-    avatar: "http://localhost:3000/images/img1.jpg",
-  },
-]
+
 
 interface IProps {
   sectionRefs: SectionRefs
@@ -92,7 +70,7 @@ const Feedbacks = (props: IProps) => {
               <div className="flex items-center">
                 <div className="relative w-12 h-12 rounded-full overflow-hidden mr-4">
                   <Image
-                    src={testimonial.avatar || "http://localhost:3000/images/img1.jpg"}
+                    src={testimonial.avatar || `${process.env.NEXT_PUBLIC_IMAGE_URL}/images/img1.jpg`}
                     alt={testimonial.name}
                     width={48}
                     height={48}

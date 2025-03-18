@@ -128,27 +128,27 @@ const AppFooter = () => {
             <ul className="space-y-3">
               <li>
                 <Link href="#" className="text-gray-400 hover:text-white transition-colors">
-                  Thịt bò
+                  Thịt dê tươi
                 </Link>
               </li>
               <li>
                 <Link href="#" className="text-gray-400 hover:text-white transition-colors">
-                  Thịt heo
+                  Thịt dê quay
                 </Link>
               </li>
               <li>
                 <Link href="#" className="text-gray-400 hover:text-white transition-colors">
-                  Thịt gà
+                  Tiết canh dê
                 </Link>
               </li>
               <li>
                 <Link href="#" className="text-gray-400 hover:text-white transition-colors">
-                  Thịt cừu
+                  Chân dê
                 </Link>
               </li>
               <li>
                 <Link href="#" className="text-gray-400 hover:text-white transition-colors">
-                  Thịt dê
+                  Combo lẩu dê
                 </Link>
               </li>
             </ul>
@@ -164,11 +164,11 @@ const AppFooter = () => {
             <ul className="space-y-3">
               <li className="flex items-start">
                 <MapPin className="text-red-500 mr-2 mt-1 flex-shrink-0" size={16} />
-                <span className="text-gray-400">123 Đường ABC, Quận XYZ, Thành phố HCM</span>
+                <span className="text-gray-400">Xóm 2, Hải Xuân, Hải Hậu, Nam Định</span>
               </li>
-              <li className="flex items-center">
+              <li className="flex items-cente" onClick={() => window.open("tel:0388700628")}>
                 <Phone className="text-red-500 mr-2 flex-shrink-0" size={16} />
-                <span className="text-gray-400">0123 456 789</span>
+                <span className="text-gray-400 cursor-pointer">0388700628</span>
               </li>
               <li className="flex items-center">
                 <svg
@@ -186,7 +186,7 @@ const AppFooter = () => {
                   <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
                   <polyline points="22,6 12,13 2,6" />
                 </svg>
-                <span className="text-gray-400">info@freshmeat.com</span>
+                <span className="text-gray-400">detuoihaihau@gmail.com</span>
               </li>
             </ul>
           </motion.div>
@@ -199,7 +199,7 @@ const AppFooter = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.8 }}
         >
-          <p>&copy; {new Date().getFullYear()} FreshMeat. Tất cả các quyền được bảo lưu.</p>
+          <p>&copy; {new Date().getFullYear()} Detuoihaihau. Tất cả các quyền được bảo lưu.</p>
         </motion.div>
       </div>
     </footer>
