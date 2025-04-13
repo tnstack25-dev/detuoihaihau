@@ -1,21 +1,25 @@
 'use client'
+import { useAppContext } from "@/context/app.context"
 import { motion, AnimatePresence } from "framer-motion"
 import { Menu, Phone, X, ArrowRight } from "lucide-react"
 import Link from "next/link"
-import { useState } from "react"
 
-interface IProps {
-  activeSection: string
-  scrollY: number
-}
 
-const AppHeader = (props: IProps) => {
-  const { activeSection, scrollY } = props
-  const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false)
+const AppHeader = () => {
+  const { activeHeader, scrollHomePage, isMenuOpen, setIsMenuOpen } = useAppContext()
+  // const gg = [
+  //   { name: "Trang chủ", href: "#home" },
+  //   { name: "Giới thiệu", href: "#about" },
+  //   { name: "Sản phẩm", href: "#products" },
+  //   { name: "Đánh giá", href: "#testimonials" },
+  //   { name: "Liên hệ", href: "#contact" },
+  //   { name: "Bài viết", href: "/blogs" },
+  // ]
+  // console.log('🚀 ~ AppHeader ~ gg:', gg[0].href.substring(1))
 
   return (
     <header
-      className={`fixed w-full z-50 transition-all duration-300 ${scrollY > 50 ? "bg-white shadow-md py-2" : "bg-transparent py-4"}`}
+      className={`fixed w-full z-50 bg-white transition-all duration-300 ${scrollHomePage > 30 ? "bg-white shadow-md py-2" : "bg-transparent py-4"}`}
     >
       <div className="container mx-auto px-4 flex items-center justify-between">
         <Link href="#home" className="flex items-center gap-2 z-20">
@@ -46,16 +50,17 @@ const AppHeader = (props: IProps) => {
               { name: "Sản phẩm", href: "#products" },
               { name: "Đánh giá", href: "#testimonials" },
               { name: "Liên hệ", href: "#contact" },
+              { name: "Bài viết", href: "/blogs" },
             ].map((item) => (
               <li key={item.name}>
                 <Link
                   href={item.href}
-                  className={`text-gray-700 hover:text-red-600 transition-colors relative ${activeSection === item.href.substring(1) ? "text-red-600 font-medium" : ""}`}
+                  className={`text-gray-700 hover:text-red-600 transition-colors relative ${activeHeader === item.href.substring(1) ? "text-red-600 font-medium" : ""}`}
                 >
                   {item.name}
-                  {activeSection === item.href.substring(1) && (
+                  {activeHeader === item.href.substring(1) && (
                     <motion.span
-                      layoutId="activeSection"
+                      layoutId="activeHeader"
                       className="absolute -bottom-1 left-0 w-full h-0.5 bg-red-600"
                     />
                   )}
@@ -113,7 +118,7 @@ const AppHeader = (props: IProps) => {
                     >
                       <span
                         className={
-                          activeSection === item.href.substring(1) ? "text-red-600 font-medium" : "text-gray-700"
+                          activeHeader === item.href.substring(1) ? "text-red-600 font-medium" : "text-gray-700"
                         }
                       >
                         {item.name}

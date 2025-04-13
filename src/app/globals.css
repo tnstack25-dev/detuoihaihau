@@ -102,3 +102,11 @@ body {
     @apply bg-background text-foreground;
   }
 } */
+
+.prose h2 {
+  @apply text-xl font-semibold text-gray-800 mt-8 mb-4;
+}
+
+.prose p {
+  @apply text-gray-600 mb-4 leading-relaxed;
+}

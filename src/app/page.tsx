@@ -1,6 +1,5 @@
 "use client"
-import type React from "react"
-import { useRef, useState, useEffect } from "react"
+import { useRef, useEffect } from "react"
 import AppFooter from "@/components/app.footer"
 import Feedbacks from "@/components/feedbacks"
 import Products from "@/components/products"
@@ -11,11 +10,11 @@ import Features from "@/components/features"
 import Hero from "@/components/hero"
 import ContactButtons from "@/components/button/contact.button"
 import BackToTopButton from "@/components/button/back.totop.button"
+import { useAppContext } from "@/context/app.context"
 
 
 export default function Home() {
-  const [scrollY, setScrollY] = useState<number>(0)
-  const [activeSection, setActiveSection] = useState<string>("home")
+  const { setActiveHeader, setScrollHomePage } = useAppContext()
 
   // Add type for sectionRefs
   const sectionRefs: SectionRefs = {
@@ -28,7 +27,7 @@ export default function Home() {
 
   // Handle scroll event
   const handleScroll = () => {
-    setScrollY(window.scrollY)
+    setScrollHomePage(window.scrollY)
 
     // Update active section based on scroll position
     const sections = ["home", "about", "products", "testimonials", "contact"]
@@ -37,7 +36,7 @@ export default function Home() {
       if (element) {
         const rect = element.getBoundingClientRect()
         if (rect.top <= 100 && rect.bottom >= 100) {
-          setActiveSection(section)
+          setActiveHeader(section)
           break
         }
       }
@@ -55,7 +54,7 @@ export default function Home() {
   return (
     <div className="flex min-h-screen flex-col bg-gray-50 overflow-hidden">
       {/* Header */}
-      <AppHeader activeSection={activeSection} scrollY={scrollY} />
+      <AppHeader />
 
       <main>
         {/* Hero Section with animation */}
