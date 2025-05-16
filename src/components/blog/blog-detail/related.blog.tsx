@@ -4,49 +4,26 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { motion } from "framer-motion"
 
-const relatedPosts = [
-  {
-    id: 5,
-    title: "Lợi ích sức khỏe của việc ăn rau xanh mỗi ngày",
-    excerpt: "Khám phá những lợi ích tuyệt vời mà rau xanh mang lại cho sức khỏe của bạn.",
-    image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/images/img1.jpg`,
-    category: "Rau củ",
-    date: "28/03/2025",
-    readTime: "6 phút",
-  },
-  {
-    id: 8,
-    title: "Cách chế biến rau củ giữ nguyên dinh dưỡng",
-    excerpt: "Những phương pháp nấu ăn giúp bảo toàn vitamin và khoáng chất trong rau củ.",
-    image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/images/img1.jpg`,
-    category: "Công thức nấu ăn",
-    date: "12/03/2025",
-    readTime: "8 phút",
-  },
-  {
-    id: 9,
-    title: "Top 5 loại rau củ giúp tăng cường miễn dịch",
-    excerpt: "Những loại rau củ siêu dinh dưỡng giúp hệ miễn dịch của bạn luôn khỏe mạnh.",
-    image: `${process.env.NEXT_PUBLIC_IMAGE_URL}/images/img1.jpg`,
-    category: "Rau củ",
-    date: "05/03/2025",
-    readTime: "4 phút",
-  },
-]
 
-const RelatedBlog = () => {
+interface IProps {
+  listPosts: IBlogPost[]
+}
+
+const RelatedBlog = (props: IProps) => {
+  const { listPosts } = props
+
   return (
     <div className="lg:col-span-1">
       <div className="sticky top-8">
         <h3 className="text-xl font-semibold mb-6">Bài viết liên quan</h3>
         <div className="space-y-6">
-          {relatedPosts.map((post) => (
+          {listPosts && listPosts?.slice(0, 5)?.map((post) => (
             <motion.div key={post.id} whileHover={{ y: -5 }} className="group">
-              <Link href={`/blog/${post.id}`} className="flex gap-4">
+              <Link href={`/tin-tuc/${post.slug}-${post.id}.html`} className="flex gap-4">
                 <div className="relative h-20 w-20 flex-shrink-0 rounded-md overflow-hidden">
                   <Image
-                    src={post.image || "/placeholder.svg"}
-                    alt={post.title}
+                    src={post.featured_media.url || "/placeholder.svg"}
+                    alt={post.featured_media.alt}
                     fill
                     className="object-cover group-hover:scale-105 transition-transform duration-300"
                   />

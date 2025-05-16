@@ -5,8 +5,8 @@ import { motion, AnimatePresence } from "framer-motion"
 import { Phone, X } from "lucide-react"
 
 const PhoneCTAButton = () => {
-  const [isOpen, setIsOpen] = useState(false)
-  const [isHovered, setIsHovered] = useState(false)
+  const [isOpen, setIsOpen] = useState<boolean>(false)
+  const [isHovered, setIsHovered] = useState<boolean>(false)
 
   return (
     <div className="relative mb-5">

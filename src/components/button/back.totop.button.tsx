@@ -5,8 +5,8 @@ import { motion, AnimatePresence } from "framer-motion"
 import { ChevronUp } from "lucide-react"
 
 const BackToTopButton = () => {
-  const [isVisible, setIsVisible] = useState(false)
-  const [isHovered, setIsHovered] = useState(false)
+  const [isVisible, setIsVisible] = useState<boolean>(false)
+  const [isHovered, setIsHovered] = useState<boolean>(false)
 
   useEffect(() => {
     const toggleVisibility = () => {

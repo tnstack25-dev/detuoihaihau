@@ -1,7 +1,11 @@
+'use client'
 import { useScrollAnimation } from '@/hooks/useScrollAnimation'
 import { contactItems } from '@/utils/contact.mock'
+import { customFetchAPIs } from '@/utils/custom.fetch'
 import { motion } from "framer-motion"
-
+import Link from 'next/link'
+import { useState } from 'react'
+import { z } from 'zod'
 
 
 interface IProps {
@@ -12,6 +16,55 @@ const Contact = (props: IProps) => {
   const { sectionRefs } = props
   const scrollAnimation = useScrollAnimation()
   const { ref } = scrollAnimation
+  const [isLoading, setIsLoading] = useState(false)
+
+  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    try {
+      e.preventDefault()
+      setIsLoading(true)
+      const formData = new FormData(e.currentTarget)
+
+      const fullname = formData.get("fullname")?.toString()
+      const phone = formData.get("phone")?.toString()
+      const email = formData.get("email")?.toString()
+      const content = formData.get("content")?.toString()
+
+      const isValid = schema.safeParse({ fullname, phone, email, content })
+      if (!isValid.success) {
+        const errors = isValid.error.flatten()
+        const errorMessage = errors.fieldErrors.fullname || errors.fieldErrors.phone || errors.fieldErrors.email || errors.fieldErrors.content
+        alert(errorMessage)
+        return
+      }
+      console.log('🚀 ~ onSubmit ~ isValid:', isValid)
+
+      await customFetchAPIs<IBlogPost[]>({
+        url: `${process.env.NEXT_PUBLIC_API_URL}/wp-json/cs-api/v1/send-email`,
+        method: 'POST',
+        body: {
+          to: 'detuoihaihau@gmail.com',
+          subject: 'Email từ khách hàng',
+          message: `
+          Họ và tên: ${fullname},
+          Số điện thoại: ${phone},
+          Email: ${email},
+          Nội dung: ${content}`,
+        }
+      })
+
+    } catch (error) {
+      console.log('🚀 ~ onSubmit ~ error:', error)
+    } finally {
+      setIsLoading(false)
+    }
+  }
+
+  const schema = z.object({
+    fullname: z.string().min(1, "Họ và tên không được để trống"),
+    phone: z.string().min(1, { message: "Số điện thoại không được để trống" }),
+    email: z.string().email({ message: "Email không hợp lệ" }),
+    content: z.string().min(1, { message: "Nội dung không được để trống" }),
+  })
 
   const staggerContainer = {
     hidden: { opacity: 0 },
@@ -70,7 +123,7 @@ const Contact = (props: IProps) => {
                   </div>
                   <div>
                     <h4 className="font-medium text-lg">{item.title}</h4>
-                    <p className="text-gray-600">{item.content}</p>
+                    <p className="text-gray-600"><Link href={item.url}>{item.content}</Link></p>
                   </div>
                 </motion.div>
               ))}
@@ -153,7 +206,7 @@ const Contact = (props: IProps) => {
             className="bg-white p-8 rounded-2xl shadow-lg border border-gray-100"
           >
             <h3 className="text-xl font-semibold mb-6">Gửi tin nhắn cho chúng tôi</h3>
-            <form className="space-y-4">
+            <form className="space-y-4" onSubmit={onSubmit}>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
@@ -167,6 +220,7 @@ const Contact = (props: IProps) => {
                   <input
                     type="text"
                     id="name"
+                    name="fullname"
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent"
                     placeholder="Nhập họ và tên"
                   />
@@ -183,6 +237,7 @@ const Contact = (props: IProps) => {
                   <input
                     type="tel"
                     id="phone"
+                    name="phone"
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent"
                     placeholder="Nhập số điện thoại"
                   />
@@ -200,6 +255,7 @@ const Contact = (props: IProps) => {
                 <input
                   type="email"
                   id="email"
+                  name="email"
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent"
                   placeholder="Nhập địa chỉ email"
                 />
@@ -210,30 +266,47 @@ const Contact = (props: IProps) => {
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: 0.6 }}
               >
-                <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-1">
+                <label htmlFor="content" className="block text-sm font-medium text-gray-700 mb-1">
                   Nội dung
                 </label>
                 <textarea
-                  id="message"
+                  id="content"
                   rows={4}
+                  name="content"
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent"
                   placeholder="Nhập nội dung tin nhắn"
                 ></textarea>
               </motion.div>
               <motion.button
                 type="submit"
-                className="w-full bg-red-600 text-white py-3 px-6 rounded-lg hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 shadow-lg"
+                className={`
+                  w-full ${isLoading ? 'bg-red-900' : 'bg-red-600'} text-white py-3 px-6 rounded-lg
+                  hover:${isLoading ? 'bg-red-900' : 'bg-red-700'}
+                  focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 shadow-lg
+                  ${isLoading ? 'cursor-wait' : 'cursor-pointer'}
+                `}
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: 0.7 }}
+                disabled={isLoading}
               >
-                Gửi tin nhắn
+                {isLoading ? 'Đang gửi...' : 'Gửi tin nhắn'}
               </motion.button>
             </form>
           </motion.div>
+
+          {/* <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3746.6512917521723!2d106.26375361151449!3d20.106858618723955!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31361153d4dbc031%3A0x901abc0f260b9f1!2zQ-G7rWEgaMOgbmcgdGjhu4t0IGTDqiBLaMawxqFuZyBI4bqjaSBMaW5o!5e0!3m2!1svi!2s!4v1744943750083!5m2!1svi!2s"
+            width="600"
+            height="450"
+            style={{ border: 0 }}
+            allowFullScreen
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          /> */}
         </div>
       </div>
     </section>
