@@ -64,6 +64,7 @@ const Hero = (props: IProps) => {
                       alt="Customer"
                       width={40}
                       height={40}
+                      loading="lazy"
                       className="w-full h-full object-cover"
                     />
                   </div>
@@ -91,6 +92,7 @@ const Hero = (props: IProps) => {
                 src={`${process.env.NEXT_PUBLIC_IMAGE_URL}/images/hero.webp`}
                 alt="Thịt tươi sống chất lượng cao"
                 fill
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                 className="object-cover"
                 priority
               />

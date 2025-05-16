@@ -164,11 +164,13 @@ const AppFooter = () => {
             <ul className="space-y-3">
               <li className="flex items-start">
                 <MapPin className="text-red-500 mr-2 mt-1 flex-shrink-0" size={16} />
-                <span className="text-gray-400">Xóm 2, Hải Xuân, Hải Hậu, Nam Định</span>
+                <span className="text-gray-400">
+                  <Link href={'https://maps.app.goo.gl/vdMwWunpsZmiEjR67'}>Xóm 2, Hải Xuân, Hải Hậu, Nam Định</Link>
+                </span>
               </li>
               <li className="flex items-cente" onClick={() => window.open("tel:0388700628")}>
                 <Phone className="text-red-500 mr-2 flex-shrink-0" size={16} />
-                <span className="text-gray-400 cursor-pointer">0388700628</span>
+                <span className="text-gray-400 cursor-pointer"><Link href={'tel:0388700628'}>0388700628</Link></span>
               </li>
               <li className="flex items-center">
                 <svg
@@ -186,7 +188,7 @@ const AppFooter = () => {
                   <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
                   <polyline points="22,6 12,13 2,6" />
                 </svg>
-                <span className="text-gray-400">detuoihaihau@gmail.com</span>
+                <span className="text-gray-400"><Link href={'mailto:detuoihaihau@gmail.com'}>detuoihaihau@gmail.com</Link></span>
               </li>
             </ul>
           </motion.div>

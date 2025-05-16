@@ -3,17 +3,22 @@ import { ArrowLeft, Calendar, Clock, Tag } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { motion } from "framer-motion"
-import { post } from '@/app/blogs/[slug]/page'
+import { estimateReadingTime, formatDateToVietnamese } from '@/utils/utils'
 
+interface IProps {
+  infoBlog: IBlogPost
+}
 
-const HeroBlogDetail = () => {
+const HeroBlogDetail = (props: IProps) => {
+  const { infoBlog } = props
+
   return (
     <div className="relative h-[50vh] md:h-[60vh]">
-      <Image src={post.image || "/placeholder.svg"} alt={post.title} fill className="object-cover" priority />
-      <div className="absolute inset-0 bg-black/40" />
+      <Image src={infoBlog.featured_media.url || "/placeholder.svg"} alt={infoBlog.featured_media.alt} fill className="object-cover" priority />
+      <div className="absolute inset-0 bg-black/70" />
       <div className="absolute inset-0 flex items-end">
         <div className="container px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto pb-12">
-          <Link href="/blogs" className="inline-flex items-center text-white mb-6 hover:underline">
+          <Link href="/tin-tuc" className="inline-flex items-center text-white mb-6 hover:underline">
             <ArrowLeft size={16} className="mr-2" />
             Quay lại Blog
           </Link>
@@ -23,7 +28,7 @@ const HeroBlogDetail = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
-            {post.title}
+            {infoBlog.title}
           </motion.h1>
           <motion.div
             className="flex flex-wrap items-center text-white/80 text-sm gap-4"
@@ -33,15 +38,19 @@ const HeroBlogDetail = () => {
           >
             <span className="flex items-center">
               <Tag size={14} className="mr-2" />
-              {post.category}
+              {infoBlog.categories.map((category) => (
+                <Link key={category.id} href={`/tin-tuc/`} className="hover:underline">
+                  {category.name}
+                </Link>
+              ))}
             </span>
             <span className="flex items-center">
               <Calendar size={14} className="mr-2" />
-              {post.date}
+              {formatDateToVietnamese(infoBlog.date)}
             </span>
             <span className="flex items-center">
               <Clock size={14} className="mr-2" />
-              {post.readTime} đọc
+              {estimateReadingTime(infoBlog.content)}
             </span>
           </motion.div>
         </div>

@@ -26,12 +26,12 @@ export default function manifest(): MetadataRoute.Manifest {
     related_applications: [
       {
         platform: "play",
-        url: "https://fresh-goat.vercel.app",
+        url: "https://detuoihaihau.com",
         id: "fresh-goat"
       },
       {
         platform: "webapp",
-        url: "https://fresh-goat.vercel.app/manifest.json"
+        url: "https://detuoihaihau.com/manifest.json"
       }
     ],
     scope: "/"

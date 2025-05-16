@@ -23,4 +23,5 @@ export interface ContactItem {
   icon: React.ReactNode
   title: string
   content: string
+  url: string
 }

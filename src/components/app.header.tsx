@@ -7,22 +7,13 @@ import Link from "next/link"
 
 const AppHeader = () => {
   const { activeHeader, scrollHomePage, isMenuOpen, setIsMenuOpen } = useAppContext()
-  // const gg = [
-  //   { name: "Trang chủ", href: "#home" },
-  //   { name: "Giới thiệu", href: "#about" },
-  //   { name: "Sản phẩm", href: "#products" },
-  //   { name: "Đánh giá", href: "#testimonials" },
-  //   { name: "Liên hệ", href: "#contact" },
-  //   { name: "Bài viết", href: "/blogs" },
-  // ]
-  // console.log('🚀 ~ AppHeader ~ gg:', gg[0].href.substring(1))
 
   return (
     <header
       className={`fixed w-full z-50 bg-white transition-all duration-300 ${scrollHomePage > 30 ? "bg-white shadow-md py-2" : "bg-transparent py-4"}`}
     >
       <div className="container mx-auto px-4 flex items-center justify-between">
-        <Link href="#home" className="flex items-center gap-2 z-20">
+        <Link href="/" className="flex items-center gap-2 z-20">
           <motion.div
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
@@ -50,7 +41,7 @@ const AppHeader = () => {
               { name: "Sản phẩm", href: "#products" },
               { name: "Đánh giá", href: "#testimonials" },
               { name: "Liên hệ", href: "#contact" },
-              { name: "Bài viết", href: "/blogs" },
+              { name: "Bài viết", href: "/tin-tuc" },
             ].map((item) => (
               <li key={item.name}>
                 <Link

@@ -12,16 +12,16 @@ const HeroBlog = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
-          Blog thịt dê Tươi Sống
+          Khám phá những bài viết hữu ích về thịt dê tươi, công thức nấu ăn và mẹo bảo quản
         </motion.h1>
-        <motion.p
+        {/* <motion.p
           className="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto mb-10"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5, delay: 0.2 }}
         >
           Khám phá những bài viết hữu ích về thịt dê tươi, công thức nấu ăn và mẹo bảo quản
-        </motion.p>
+        </motion.p> */}
       </div>
     </section>
   )
