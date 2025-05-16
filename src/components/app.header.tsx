@@ -95,6 +95,7 @@ const AppHeader = () => {
                   { name: "Sản phẩm", href: "#products", icon: <ArrowRight size={18} /> },
                   { name: "Đánh giá", href: "#testimonials", icon: <ArrowRight size={18} /> },
                   { name: "Liên hệ", href: "#contact", icon: <ArrowRight size={18} /> },
+                  { name: "Bài viết", href: "/tin-tuc", icon: <ArrowRight size={18} /> },
                 ].map((item, index) => (
                   <motion.li
                     key={item.name}
