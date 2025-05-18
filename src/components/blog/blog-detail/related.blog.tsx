@@ -22,8 +22,8 @@ const RelatedBlog = (props: IProps) => {
               <Link href={`/tin-tuc/${post.slug}-${post.id}.html`} className="flex gap-4">
                 <div className="relative h-20 w-20 flex-shrink-0 rounded-md overflow-hidden">
                   <Image
-                    src={post.featured_media.url || "/placeholder.svg"}
-                    alt={post.featured_media.alt}
+                    src={post?.featured_media?.url || "/placeholder.svg"}
+                    alt={post?.featured_media?.alt}
                     fill
                     className="object-cover group-hover:scale-105 transition-transform duration-300"
                   />

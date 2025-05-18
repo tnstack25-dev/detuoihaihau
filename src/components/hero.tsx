@@ -15,7 +15,7 @@ const Hero = (props: IProps) => {
   return (
     <section id="home" className="relative pt-28 md:pt-32 pb-16 md:pb-20 overflow-hidden" ref={sectionRefs.home}>
       <div className="absolute inset-0 bg-gradient-to-br from-red-50 via-white to-white -z-10"></div>
-      <div className="absolute top-0 right-0 w-full md:w-1/2 h-full bg-[url('http://localhost:3000/images/img1.jpg')] bg-cover bg-center opacity-10 -z-10"></div>
+      <div className="absolute top-0 right-0 w-full md:w-1/2 h-full bg-[url('https://detuoihaihau.com/images/img1.jpg')] bg-cover bg-center opacity-10 -z-10"></div>
 
       <div className="container mx-auto px-4">
         <div className="grid md:grid-cols-2 gap-8 items-center">

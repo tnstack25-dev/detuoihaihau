@@ -14,7 +14,7 @@ const HeroBlogDetail = (props: IProps) => {
 
   return (
     <div className="relative h-[50vh] md:h-[60vh]">
-      <Image src={infoBlog.featured_media.url || "/placeholder.svg"} alt={infoBlog.featured_media.alt} fill className="object-cover" priority />
+      <Image src={infoBlog?.featured_media?.url || "/placeholder.svg"} alt={infoBlog?.featured_media?.alt} fill className="object-cover" priority />
       <div className="absolute inset-0 bg-black/70" />
       <div className="absolute inset-0 flex items-end">
         <div className="container px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto pb-12">
