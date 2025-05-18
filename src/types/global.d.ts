@@ -6,6 +6,10 @@ declare global {
     [key: string]: React.RefObject<HTMLElement | null>
   }
 
+  interface Window {
+    gtag: (...args: any[]) => void
+  }
+
   interface IRequest {
     url: string;
     method: string;
