@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: MetaProps ): Promise<Metadata
       title: 'thenam2kx - Beyond Your Coding Skills',
       description: 'Beyond Your Coding Skills',
       type: 'website',
-      url: `https://detuoihaihau.com/tin-tuc/${slug}-${id}.html`,
+      url: `https://detuoihaihau.com/${slug}-${id}.html`,
       images: [`${fetchInfoBlog?.featured_media?.url}`],
     },
   };

@@ -76,7 +76,7 @@ const RecentBlog = (props: IProps) => {
               whileHover={{ y: -5 }}
               className="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300 flex flex-col sm:flex-row"
             >
-              <Link href={`/tin-tuc/${post.slug}-${post.id}.html`} className="flex flex-col sm:flex-row w-full">
+              <Link href={`/${post.slug}-${post.id}.html`} className="flex flex-col sm:flex-row w-full">
                 <div className="relative h-48 sm:h-auto sm:w-1/3">
                   <Image
                     src={post?.featured_media?.url || "/placeholder.svg"}
@@ -123,11 +123,11 @@ const RecentBlog = (props: IProps) => {
               whileHover={{ y: -5 }}
               className="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300 flex flex-col sm:flex-row"
             >
-              <Link href={`/tin-tuc/${post.slug}-${post.id}.html`} className="flex flex-col sm:flex-row w-full">
+              <Link href={`/${post.slug}-${post.id}.html`} className="flex flex-col sm:flex-row w-full">
                 <div className="relative h-48 sm:h-auto sm:w-1/3">
                   <Image
-                    src={post.featured_media.url || "/placeholder.svg"}
-                    alt={post.title}
+                    src={post?.featured_media?.url || "/placeholder.svg"}
+                    alt={post?.title}
                     fill
                     sizes="auto"
                     loading="lazy"

@@ -52,7 +52,7 @@ const FeaturedBlog = (props: IProps) => {
             whileHover={{ y: -5 }}
             className="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-300"
           >
-            <Link href={`/tin-tuc/${post.slug}-${post.id}.html`} className="block">
+            <Link href={`/${post.slug}-${post.id}.html`} className="block">
               <div className="relative h-48 w-full">
                 <Image
                   src={post?.featured_media?.url || "/placeholder.svg"}

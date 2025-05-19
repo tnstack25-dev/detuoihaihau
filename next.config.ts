@@ -3,6 +3,19 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   /* config options here */
 
+  async rewrites() {
+    return [
+      {
+        source: '/:slug*.html',
+        destination: '/post/:slug*.html',
+      },
+      {
+        source: '/tin-tuc',
+        destination: '/post',
+      },
+    ]
+  },
+
   images: {
     remotePatterns: [
       {
@@ -13,7 +26,7 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: 'https',
-        hostname: 'fresh-goat.vercel.app',
+        hostname: 'detuoihaihau.com',
         port: '',
         pathname: '/**',
       },

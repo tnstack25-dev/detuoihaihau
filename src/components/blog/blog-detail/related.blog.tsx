@@ -3,6 +3,7 @@ import { Calendar } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { motion } from "framer-motion"
+import { formatDateToVietnamese } from '@/utils/utils'
 
 
 interface IProps {
@@ -19,7 +20,7 @@ const RelatedBlog = (props: IProps) => {
         <div className="space-y-6">
           {listPosts && listPosts?.slice(0, 5)?.map((post) => (
             <motion.div key={post.id} whileHover={{ y: -5 }} className="group">
-              <Link href={`/tin-tuc/${post.slug}-${post.id}.html`} className="flex gap-4">
+              <Link href={`/${post.slug}-${post.id}.html`} className="flex gap-4">
                 <div className="relative h-20 w-20 flex-shrink-0 rounded-md overflow-hidden">
                   <Image
                     src={post?.featured_media?.url || "/placeholder.svg"}
@@ -34,7 +35,7 @@ const RelatedBlog = (props: IProps) => {
                   </h4>
                   <div className="flex items-center text-xs text-gray-500 mt-1">
                     <Calendar size={12} className="mr-1" />
-                    <span>{post.date}</span>
+                    <span>{formatDateToVietnamese(post.date)}</span>
                   </div>
                 </div>
               </Link>
