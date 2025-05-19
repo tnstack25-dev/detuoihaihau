@@ -5,6 +5,10 @@ import "./globals.css";
 import { AppContextProvider } from "@/context/app.context";
 import { PostContextProvider } from "@/context/post.context";
 import { GoogleAnalytics } from "@/components/app/google.analytics";
+import AppHeader from "@/components/app.header";
+import AppFooter from "@/components/app.footer";
+import ContactButtons from "@/components/button/contact.button";
+import BackToTopButton from "@/components/button/back.totop.button";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -111,7 +115,13 @@ export default function RootLayout({
       >
         <AppContextProvider>
           <PostContextProvider>
-            {children}
+            <div className="">
+              <AppHeader />
+              {children}
+              <AppFooter />
+              <ContactButtons />
+              <BackToTopButton />
+            </div>
           </PostContextProvider>
         </AppContextProvider>
         <Script

@@ -55,7 +55,7 @@ const FeaturedBlog = (props: IProps) => {
             <Link href={`/${post.slug}-${post.id}.html`} className="block">
               <div className="relative h-48 w-full">
                 <Image
-                  src={post?.featured_media?.url || "/placeholder.svg"}
+                  src={post?.featured_media?.url || `${process.env.NEXT_PUBLIC_API_URL}/wp-content/uploads/woocommerce-placeholder.png`}
                   alt={post.title}
                   fill
                   sizes='auto'

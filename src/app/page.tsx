@@ -1,10 +1,8 @@
 "use client"
 import { useRef, useEffect } from "react"
-import AppFooter from "@/components/app.footer"
 import Feedbacks from "@/components/feedbacks"
 import Products from "@/components/products"
 import Contact from "@/components/contact"
-import AppHeader from "@/components/app.header"
 import About from "@/components/about"
 import Features from "@/components/features"
 import Hero from "@/components/hero"
@@ -53,9 +51,6 @@ export default function Home() {
 
   return (
     <div className="flex min-h-screen flex-col bg-gray-50 overflow-hidden">
-      {/* Header */}
-      <AppHeader />
-
       <main>
         {/* Hero Section with animation */}
         <Hero sectionRefs={sectionRefs} />
@@ -75,9 +70,6 @@ export default function Home() {
         {/* Contact Section with scroll animation */}
         <Contact sectionRefs={sectionRefs} />
       </main>
-      {/* App Footer */}
-      <AppFooter />
-
       <ContactButtons />
       <BackToTopButton />
     </div>

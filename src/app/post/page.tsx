@@ -1,6 +1,4 @@
 import AppHeader from "@/components/app.header"
-import BackToTopButton from "@/components/button/back.totop.button"
-import ContactButtons from "@/components/button/contact.button"
 import FormBlog from "@/components/blog/form.blog"
 import FeaturedBlog from "@/components/blog/featured.blog"
 import RecentBlog from "@/components/blog/recent.blog"
@@ -19,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title: 'Tin tức - Dê tươi Hải Hậu - Khương Hải Linh',
       description: 'Chia sẻ kiến thức về thịt dê tươi. Các công thức chế biến món ăn từ thịt dê tươi ngon, bổ dưỡng và an toàn.',
       type: 'website',
-      // images: [`${process.env.NEXT_PUBLIC_IMAGE_URL}`],
+      images: [`${process.env.NEXT_PUBLIC_API_URL}/wp-content/uploads/2025/05/banner-1-scaled.png`],
     },
   };
 }
@@ -72,9 +70,6 @@ const BlogPage = async () => {
         {/* Newsletter */}
         <FormBlog />
       </main>
-
-      <ContactButtons />
-      <BackToTopButton />
     </div>
   )
 }

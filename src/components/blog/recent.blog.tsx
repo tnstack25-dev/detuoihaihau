@@ -79,7 +79,7 @@ const RecentBlog = (props: IProps) => {
               <Link href={`/${post.slug}-${post.id}.html`} className="flex flex-col sm:flex-row w-full">
                 <div className="relative h-48 sm:h-auto sm:w-1/3">
                   <Image
-                    src={post?.featured_media?.url || "/placeholder.svg"}
+                    src={post?.featured_media?.url || `${process.env.NEXT_PUBLIC_API_URL}/wp-content/uploads/woocommerce-placeholder.png`}
                     alt={post?.title}
                     fill
                     sizes="auto"
@@ -126,7 +126,7 @@ const RecentBlog = (props: IProps) => {
               <Link href={`/${post.slug}-${post.id}.html`} className="flex flex-col sm:flex-row w-full">
                 <div className="relative h-48 sm:h-auto sm:w-1/3">
                   <Image
-                    src={post?.featured_media?.url || "/placeholder.svg"}
+                    src={post?.featured_media?.url || `${process.env.NEXT_PUBLIC_API_URL}/wp-content/uploads/woocommerce-placeholder.png`}
                     alt={post?.title}
                     fill
                     sizes="auto"
