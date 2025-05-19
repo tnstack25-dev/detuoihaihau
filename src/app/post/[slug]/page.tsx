@@ -40,6 +40,19 @@ export async function generateMetadata({ params }: MetaProps ): Promise<Metadata
   };
 }
 
+export async function generateStaticParams() {
+
+  return [
+    { slug: 'thit-de-ham-thuoc-bac-thom-ngot-bo-duong-191.html' },
+    { slug: 'canh-chua-thit-de-mon-la-mieng-cho-ngay-mat-troi-190.html' },
+    { slug: 'cong-thuc-de-hap-tieu-xanh-chuan-vi-mem-ngot-cay-nong-189.html' },
+    { slug: 'de-tuoi-hai-hau-nguon-goc-thit-de-thit-de-sach-188.html' },
+    { slug: 'thit-de-xao-lan-cach-lam-mon-de-xao-lan-thom-ngon-chuan-vi-187.html' },
+    { slug: 'nhung-loi-ich-cua-thit-de-tuoi-186.html' },
+  ]
+
+}
+
 const BlogDetailPage = async ({ params }: { params: Promise<{ slug: string }> }) => {
   const { slug } = await params
 
