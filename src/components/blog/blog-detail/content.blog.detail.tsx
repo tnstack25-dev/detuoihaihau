@@ -11,7 +11,7 @@ const ContentBlogDetail = (props: IProps) => {
   const { infoBlog } = props
 
   return (
-    <div className="lg:col-span-2">
+    <div className="lg:col-span-3">
       {/* <div className="flex items-center mb-8">
         <div className="relative h-12 w-12 rounded-full overflow-hidden mr-4">
           <Image

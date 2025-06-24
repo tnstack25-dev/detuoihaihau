@@ -20,7 +20,7 @@ const AppHeader = () => {
             transition={{ duration: 0.5 }}
             className="w-10 h-10 bg-red-600 rounded-full flex items-center justify-center"
           >
-            <span className="text-white font-bold">FM</span>
+            <span className="text-white font-bold">KHL</span>
           </motion.div>
           <motion.span
             initial={{ opacity: 0, x: -20 }}
@@ -28,7 +28,7 @@ const AppHeader = () => {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="text-xl font-bold text-red-600"
           >
-            FreshMeat
+            Khương Hải Linh
           </motion.span>
         </Link>
 

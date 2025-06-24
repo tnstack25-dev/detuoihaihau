@@ -31,8 +31,8 @@ export async function generateMetadata({ params }: MetaProps ): Promise<Metadata
       },
     ],
     openGraph: {
-      title: 'thenam2kx - Beyond Your Coding Skills',
-      description: 'Beyond Your Coding Skills',
+      title: 'Dê tươi Hải Hậu',
+      description: 'Thịt dê tươi ngon, chất lượng tại Hải Hậu',
       type: 'website',
       url: `https://detuoihaihau.com/${slug}-${id}.html`,
       images: [`${fetchInfoBlog?.featured_media?.url}`],
@@ -50,7 +50,6 @@ export async function generateStaticParams() {
     { slug: 'thit-de-xao-lan-cach-lam-mon-de-xao-lan-thom-ngon-chuan-vi-187.html' },
     { slug: 'nhung-loi-ich-cua-thit-de-tuoi-186.html' },
   ]
-
 }
 
 const BlogDetailPage = async ({ params }: { params: Promise<{ slug: string }> }) => {
@@ -75,7 +74,7 @@ const BlogDetailPage = async ({ params }: { params: Promise<{ slug: string }> })
 
       {/* Content */}
       <div className="container px-4 sm:px-6 lg:px-8 py-12 mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-12">
           {/* Main Content */}
           <ContentBlogDetail infoBlog={fetchInfoBlog} />
 

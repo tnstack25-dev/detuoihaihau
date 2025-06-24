@@ -27,7 +27,7 @@ const BlogPage = async () => {
     url: `${process.env.NEXT_PUBLIC_API_URL}/wp-json/wp/v2/posts`,
     method: 'GET',
     queryParams: {
-      per_page: 8,
+      per_page: 12,
       page: 1,
     }
   })
@@ -37,7 +37,7 @@ const BlogPage = async () => {
     url: `${process.env.NEXT_PUBLIC_API_URL}/wp-json/wp/v2/posts`,
     method: 'GET',
     queryParams: {
-      per_page: 6,
+      per_page: 12,
       page: 1,
       orderby: 'date',
       order: 'desc',
