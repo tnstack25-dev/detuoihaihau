@@ -8,6 +8,7 @@ import CategoryBlog from "@/components/blog/category.blog"
 import { Metadata } from "next"
 
 
+export const revalidate = 60;
 export async function generateMetadata(): Promise<Metadata> {
   return {
     title: 'Tin tức - Dê tươi Hải Hậu - Khương Hải Linh',

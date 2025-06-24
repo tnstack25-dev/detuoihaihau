@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: MetaProps ): Promise<Metadata
   return {
     title: fetchInfoBlog.title,
     description: fetchInfoBlog.excerpt,
-    keywords: fetchInfoBlog.tags.map((tag) => tag.name).join(", "),
+    keywords: fetchInfoBlog?.tags?.map((tag) => tag.name).join(", "),
     authors: [
       {
         name: "Dê tươi Hải Hậu",
@@ -42,14 +42,27 @@ export async function generateMetadata({ params }: MetaProps ): Promise<Metadata
 
 export async function generateStaticParams() {
 
-  return [
-    { slug: 'thit-de-ham-thuoc-bac-thom-ngot-bo-duong-191.html' },
-    { slug: 'canh-chua-thit-de-mon-la-mieng-cho-ngay-mat-troi-190.html' },
-    { slug: 'cong-thuc-de-hap-tieu-xanh-chuan-vi-mem-ngot-cay-nong-189.html' },
-    { slug: 'de-tuoi-hai-hau-nguon-goc-thit-de-thit-de-sach-188.html' },
-    { slug: 'thit-de-xao-lan-cach-lam-mon-de-xao-lan-thom-ngon-chuan-vi-187.html' },
-    { slug: 'nhung-loi-ich-cua-thit-de-tuoi-186.html' },
-  ]
+  // return [
+  //   { slug: 'thit-de-ham-thuoc-bac-thom-ngot-bo-duong-191.html' },
+  //   { slug: 'canh-chua-thit-de-mon-la-mieng-cho-ngay-mat-troi-190.html' },
+  //   { slug: 'cong-thuc-de-hap-tieu-xanh-chuan-vi-mem-ngot-cay-nong-189.html' },
+  //   { slug: 'de-tuoi-hai-hau-nguon-goc-thit-de-thit-de-sach-188.html' },
+  //   { slug: 'thit-de-xao-lan-cach-lam-mon-de-xao-lan-thom-ngon-chuan-vi-187.html' },
+  //   { slug: 'nhung-loi-ich-cua-thit-de-tuoi-186.html' },
+  // ]
+
+  // Nên fetch dynamic hết tất cả bài đang publish, ví dụ:
+  const allPosts = await customFetchAPIs<IBlogPost[]>({
+    url: `${process.env.NEXT_PUBLIC_API_URL}/wp-json/wp/v2/posts`,
+    method: "GET",
+    queryParams: {
+      per_page: 12,
+      page: 1,
+    }
+  });
+  return allPosts?.map((p) => ({
+    slug: `${p.slug}-${p.id}.html`,
+  }));
 }
 
 const BlogDetailPage = async ({ params }: { params: Promise<{ slug: string }> }) => {
