@@ -8,13 +8,13 @@ import Link from "next/link"
 
 interface IProps {
   product: IProduct,
-  viewMode: "grid" | "list"
-  favorites: number[]
-  toggleFavorite: (id: number) => void
+  viewMode?: "grid" | "list"
+  favorites?: number[]
+  toggleFavorite?: (id: number) => void
 }
 
 const CardProduct = (props: IProps) => {
-  const { product, viewMode, favorites, toggleFavorite } = props
+  const { product, viewMode = "grid", favorites, toggleFavorite } = props
 
   return (
     <motion.div
@@ -50,9 +50,9 @@ const CardProduct = (props: IProps) => {
         {/* Action Buttons */}
         <div className="absolute top-2 right-2 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
           <button
-            onClick={() => toggleFavorite(product.id)}
+            onClick={() => toggleFavorite?.(product.id)}
             className={`p-2 rounded-full shadow-md transition-colors ${
-              favorites.includes(product.id)
+              favorites?.includes(product.id)
                 ? "bg-red-500 text-white"
                 : "bg-white text-gray-600 hover:text-red-500"
             }`}

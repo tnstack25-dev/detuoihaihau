@@ -1,4 +1,5 @@
-import { categories, priceRanges, sortOptions } from '@/utils/product.mock'
+import { useProductContext } from '@/context/product.context'
+import { priceRanges, sortOptions } from '@/utils/product.mock'
 import debounce from 'debounce'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ChevronDown, Filter, Grid3X3, List, Search, Star } from 'lucide-react'
@@ -39,6 +40,7 @@ const SearchProduct = (props: IProps) => {
     minRating
   } = props
   const [searchValue, setSearchValue] = useState<string>(searchTerm)
+  const { categories } = useProductContext()
 
 
   const debouncedSearch = useMemo(

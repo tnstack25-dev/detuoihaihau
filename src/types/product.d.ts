@@ -33,6 +33,7 @@ export interface IProduct {
     }
   ];
   stock_status: string;
+  stock_quantity?: number;
   has_options: boolean;
   type: 'simple' | 'variable' | 'grouped' | 'external';
   status: 'draft' | 'pending' | 'private' | 'publish';
@@ -42,6 +43,7 @@ export interface IProduct {
     og_title: string;
     og_description: string;
   }
+  related_ids: string[];
   date_created: string;
   date_created_gmt: string;
   date_modified: string;

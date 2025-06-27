@@ -29,7 +29,8 @@ const ContentBlogDetail = (props: IProps) => {
       </div> */}
 
       <motion.div
-        className="prose prose-red max-w-none"
+        // className="prose prose-red max-w-none"
+        className="content-style"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}

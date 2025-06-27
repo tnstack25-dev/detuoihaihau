@@ -103,18 +103,98 @@ body {
   }
 } */
 .prose h1 {
-  @apply text-3xl font-semibold text-gray-800 mt-8 mb-4;
+  /* @apply text-3xl font-semibold text-gray-800 mt-8 mb-4; */
 }
 
 .prose h2, h3 {
-  @apply text-xl font-semibold text-gray-800 mb-4;
+  /* @apply text-xl font-semibold text-gray-800 mb-4; */
   /* @apply text-xl font-semibold text-gray-800 mt-8 mb-4; */
 }
 
-.prose p {
+/* .prose p {
   @apply text-gray-600 mb-4 leading-relaxed;
 }
 
 .prose ul {
   @apply list-disc list-inside mb-4 text-gray-600;
+} */
+
+/* Style content form api */
+.content-style {
+  line-height: 1.7;
+  font-size: 16px;
+  color: #333;
+  word-wrap: break-word;
+  text-align: justify;
+  overflow-wrap: break-word;
+}
+
+/* Header, paragraph, image, table… giữ nguyên như trước */
+.content-style p {
+  margin-bottom: 1em;
+  text-align: justify;
+}
+.content-style h1,
+.content-style h2,
+.content-style h3,
+.content-style h4,
+.content-style h5,
+.content-style h6 {
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+  font-weight: bold;
+}
+.content-style img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 1em auto;
+}
+.content-style table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1em 0;
+}
+.content-style table,
+.content-style th,
+.content-style td {
+  border: 1px solid #ccc;
+  padding: 8px;
+  text-align: left;
+}
+.content-style blockquote {
+  border-left: 4px solid #ccc;
+  padding-left: 1em;
+  color: #666;
+  font-style: italic;
+  margin: 1em 0;
+}
+.content-style a {
+  color: #007bff;
+  text-decoration: underline;
+  transition: 0.2s;
+}
+.content-style a:hover {
+  color: #0056b3;
+  text-decoration: none;
+}
+
+/* ==== PHẦN CHÍNH CHO UL / LI ==== */
+.content-style ul,
+.content-style ol {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 1em;
+}
+
+.content-style li {
+  display: flex;         /* cho icon và nội dung bên cạnh nhau */
+  align-items: flex-start;
+  gap: 8px;              /* khoảng cách giữa icon và text */
+  margin-bottom: 0.5em;
+}
+
+/* Nếu bạn dùng <li><p>...</p></li>, hãy reset margin của p bên trong */
+.content-style li > p {
+  margin: 0;
 }
