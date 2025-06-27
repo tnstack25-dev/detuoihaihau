@@ -5,6 +5,7 @@ import { ChevronRight, Clock, Tag } from "lucide-react"
 import Link from "next/link"
 import Image from "next/image"
 import { estimateReadingTime, formatDateToVietnamese } from "@/utils/utils"
+import { IBlogPost } from "@/types/post"
 
 
 

@@ -1,5 +1,6 @@
 'use client'
 import { useScrollAnimation } from '@/hooks/useScrollAnimation'
+import { IBlogPost } from '@/types/post'
 import { contactItems } from '@/utils/contact.mock'
 import { customFetchAPIs } from '@/utils/custom.fetch'
 import { motion } from "framer-motion"

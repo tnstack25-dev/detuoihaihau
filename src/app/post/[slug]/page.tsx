@@ -4,6 +4,7 @@ import { customFetchAPIs } from "@/utils/custom.fetch"
 import { Metadata } from "next";
 import { getIdFromSlug } from "@/utils/utils";
 import RelatedBlog from "@/components/blog/blog-detail/related.blog";
+import { IBlogPost } from "@/types/post";
 
 interface MetaProps {
   params: Promise<{ slug: string }>;

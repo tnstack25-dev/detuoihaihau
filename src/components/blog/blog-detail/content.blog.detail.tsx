@@ -2,6 +2,7 @@
 // import Image from 'next/image'
 import { motion } from "framer-motion"
 import SocialShare from './social.share'
+import { IBlogPost } from "@/types/post"
 
 interface IProps {
   infoBlog: IBlogPost

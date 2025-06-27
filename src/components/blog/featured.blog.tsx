@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { motion } from "framer-motion"
 import Image from 'next/image'
 import { estimateReadingTime, formatDateToVietnamese } from '@/utils/utils'
+import { IBlogPost } from '@/types/post'
 
 interface IProps {
   fetchListBlogs: IBlogPost[]

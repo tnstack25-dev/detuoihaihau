@@ -9,6 +9,7 @@ import AppHeader from "@/components/app.header";
 import AppFooter from "@/components/app.footer";
 import ContactButtons from "@/components/button/contact.button";
 import BackToTopButton from "@/components/button/back.totop.button";
+import { ProductContextProvider } from "@/context/product.context";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -115,13 +116,15 @@ export default function RootLayout({
       >
         <AppContextProvider>
           <PostContextProvider>
-            <div className="">
-              <AppHeader />
-              {children}
-              <AppFooter />
-              <ContactButtons />
-              <BackToTopButton />
-            </div>
+            <ProductContextProvider>
+              <div className="">
+                <AppHeader />
+                {children}
+                <AppFooter />
+                <ContactButtons />
+                <BackToTopButton />
+              </div>
+            </ProductContextProvider>
           </PostContextProvider>
         </AppContextProvider>
         <Script

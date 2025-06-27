@@ -20,50 +20,27 @@ declare global {
     nextOption?: any;
   }
 
-  interface IBlogPost {
-    id: number;
-    title: string;
-    slug: string;
-    content: string;
-    excerpt: string;
-    date: string;
-    status: string;
-    type: string;
-    reading_time: string;
-    featured_media: {
-      url: string;
-      alt: string;
-      caption: string;
-      description: string;
-    };
-    categories: {
-      id: number;
-      name: string;
-      slug: string;
-      link: string;
-    }[];
-    author: {
-      id: number;
-      name: string;
-      slug: string;
-      link: string;
-      avatar: string;
-    };
-    tags: {
-      id: number;
-      name: string;
-      slug: string;
-      link: string;
-    }[]
-  }
+  // Data type for image in WordPress
+interface IWPImage {
+  id: number;
+  date_created: string;
+  date_created_gmt: string;
+  date_modified: string;
+  date_modified_gmt: string;
+  src: string;
+  name: string;
+  alt: string;
+}
 
-  interface ICategory {
-    id: number;
-    name: string;
-    slug: string;
-    link: string;
-    description: string;
-    count: number;
-    parent: number;
-  }
+interface IWPImage {
+  id: number;
+  date_created: string;
+  date_created_gmt: string;
+  date_modified: string;
+  date_modified_gmt: string;
+  src: string;
+  name: string;
+  alt: string;
+}
+
 }

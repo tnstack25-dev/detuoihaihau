@@ -1,3 +1,4 @@
+import { IBlogPost } from '@/types/post';
 import { customFetchAPIs } from '@/utils/custom.fetch'
 import type { MetadataRoute } from 'next'
 

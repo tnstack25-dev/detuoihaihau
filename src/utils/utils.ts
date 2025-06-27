@@ -21,6 +21,13 @@ export const formatDateToVietnamese = (dateInput: string | Date): string => {
   });
 }
 
+export const formatPrice = (price: number) => {
+    return new Intl.NumberFormat("vi-VN", {
+      style: "currency",
+      currency: "VND",
+    }).format(price)
+  }
+
 
 export const estimateReadingTime = (content: string, wordsPerMinute = 200): string => {
   const wordCount = content.trim().split(/\s+/).filter(word => word !== "").length
@@ -35,3 +42,7 @@ export const estimateReadingTime = (content: string, wordsPerMinute = 200): stri
   return `${minutes} phút${seconds > 0 ? ` ${seconds} giây` : ""} đọc`;
 }
 
+
+export const randomNumber = (min = 50, max = 500) => {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}

@@ -6,6 +6,7 @@ import HeroBlog from "@/components/blog/hero.blog"
 import { customFetchAPIs } from "@/utils/custom.fetch"
 import CategoryBlog from "@/components/blog/category.blog"
 import { Metadata } from "next"
+import { IBlogPost, ICategoryPost } from "@/types/post"
 
 
 export const revalidate = 60;
@@ -46,7 +47,7 @@ const BlogPage = async () => {
   })
 
 
-  const fetchListCategories = await customFetchAPIs<ICategory[]>({
+  const fetchListCategories = await customFetchAPIs<ICategoryPost[]>({
     url: `${process.env.NEXT_PUBLIC_API_URL}/wp-json/wp/v2/categories`,
     method: 'GET',
   })

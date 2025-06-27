@@ -1,0 +1,46 @@
+export  interface ICategoryPost {
+  id: number;
+  name: string;
+  slug: string;
+  link: string;
+  description: string;
+  count: number;
+  parent: number;
+}
+
+export interface IBlogPost {
+  id: number;
+  title: string;
+  slug: string;
+  content: string;
+  excerpt: string;
+  date: string;
+  status: string;
+  type: string;
+  reading_time: string;
+  featured_media: {
+    url: string;
+    alt: string;
+    caption: string;
+    description: string;
+  };
+  categories: {
+    id: number;
+    name: string;
+    slug: string;
+    link: string;
+  }[];
+  author: {
+    id: number;
+    name: string;
+    slug: string;
+    link: string;
+    avatar: string;
+  };
+  tags: {
+    id: number;
+    name: string;
+    slug: string;
+    link: string;
+  }[]
+}

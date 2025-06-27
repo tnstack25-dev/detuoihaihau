@@ -1,7 +1,8 @@
 'use client'
+import { ICategoryPost } from "@/types/post"
 import { motion } from "framer-motion"
 interface IProps {
-  fetchListCategories: ICategory[]
+  fetchListCategories: ICategoryPost[]
 }
 
 const CategoryBlog = (props: IProps) => {
