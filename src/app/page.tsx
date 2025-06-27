@@ -1,74 +1,25 @@
-"use client"
-import { useRef, useEffect } from "react"
-import Feedbacks from "@/components/feedbacks"
-import Products from "@/components/products"
-import Contact from "@/components/contact"
-import About from "@/components/about"
-import Features from "@/components/features"
-import Hero from "@/components/hero"
-import ContactButtons from "@/components/button/contact.button"
 import BackToTopButton from "@/components/button/back.totop.button"
-import { useAppContext } from "@/context/app.context"
+import ContactButtons from "@/components/button/contact.button"
+import ContentHome from "@/components/home/content.home"
+import { ICategory, IProduct } from "@/types/product"
+import { customFetchAPIs } from "@/utils/custom.fetch"
 
 
-export default function Home() {
-  const { setActiveHeader, setScrollHomePage } = useAppContext()
+const HomePage = async () => {
+  const fetchListProducts = await customFetchAPIs<IProduct[]>({
+    url: `${process.env.NEXT_PUBLIC_API_URL}/wp-json/wc/v3/products`,
+    method: 'GET',
+  })
 
-  // Add type for sectionRefs
-  const sectionRefs: SectionRefs = {
-    home: useRef<HTMLElement>(null),
-    about: useRef<HTMLElement>(null),
-    products: useRef<HTMLElement>(null),
-    testimonials: useRef<HTMLElement>(null),
-    contact: useRef<HTMLElement>(null),
-  }
-
-  // Handle scroll event
-  const handleScroll = () => {
-    setScrollHomePage(window.scrollY)
-
-    // Update active section based on scroll position
-    const sections = ["home", "about", "products", "testimonials", "contact"]
-    for (const section of sections) {
-      const element = sectionRefs[section].current
-      if (element) {
-        const rect = element.getBoundingClientRect()
-        if (rect.top <= 100 && rect.bottom >= 100) {
-          setActiveHeader(section)
-          break
-        }
-      }
-    }
-  }
-
-  // Handle scroll events
-  useEffect(() => {
-    window.addEventListener("scroll", handleScroll)
-    return () => window.removeEventListener("scroll", handleScroll)
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
-
+  const fetchListCategories = await customFetchAPIs<ICategory[]>({
+    url: `${process.env.NEXT_PUBLIC_API_URL}/wp-json/wc/v3/products/categories`,
+    method: 'GET',
+  })
 
   return (
     <div className="flex min-h-screen flex-col bg-gray-50 overflow-hidden">
       <main>
-        {/* Hero Section with animation */}
-        <Hero sectionRefs={sectionRefs} />
-
-        {/* Features Section with scroll animation */}
-        <Features />
-
-        {/* About Section with scroll animation */}
-        <About sectionRefs={sectionRefs} />
-
-        {/* Products Section with scroll animation */}
-        <Products sectionRefs={sectionRefs} />
-
-        {/* Testimonials Section with scroll animation */}
-        <Feedbacks sectionRefs={sectionRefs} />
-
-        {/* Contact Section with scroll animation */}
-        <Contact sectionRefs={sectionRefs} />
+        <ContentHome listProducts={fetchListProducts} listCategories={fetchListCategories} />
       </main>
       <ContactButtons />
       <BackToTopButton />
@@ -76,3 +27,4 @@ export default function Home() {
   )
 }
 
+export default HomePage

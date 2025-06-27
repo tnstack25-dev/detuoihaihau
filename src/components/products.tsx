@@ -1,9 +1,9 @@
 import { useScrollAnimation } from '@/hooks/useScrollAnimation'
-import { ChevronRight, Heart, ShoppingCart } from "lucide-react"
+import { ChevronRight } from "lucide-react"
 import { motion } from "framer-motion"
-import Image from "next/image"
 import Link from "next/link"
-import { products } from '@/utils/product.mock'
+import CardProduct from './product/card.product'
+import { useHomeContext } from '@/context/home.context'
 
 interface IProps {
   sectionRefs: SectionRefs
@@ -11,6 +11,8 @@ interface IProps {
 
 const Products = (props: IProps) => {
   const { sectionRefs } = props
+  const { categories, products } = useHomeContext()
+
   const scrollAnimation = useScrollAnimation()
   const { ref } = scrollAnimation
 
@@ -20,17 +22,6 @@ const Products = (props: IProps) => {
       opacity: 1,
       transition: {
         staggerChildren: 0.2,
-      },
-    },
-  }
-
-  const fadeInUp = {
-    hidden: { opacity: 0, y: 50 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.5,
       },
     },
   }
@@ -56,9 +47,9 @@ const Products = (props: IProps) => {
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
         >
-          {["Tất cả", "Thịt dê tươi", "Thịt dê quay", "Khác"].map((category, index) => (
+          {categories && categories.map((category, index) => (
             <motion.button
-              key={category}
+              key={category.id}
               className={`
                 px-4 py-2 rounded-full text-sm font-medium transition-all
                 ${index === 0 ? "bg-red-600 text-white" : "bg-gray-100 text-gray-700 hover:bg-gray-200"}
@@ -67,7 +58,7 @@ const Products = (props: IProps) => {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
-              {category}
+              {category.name}
             </motion.button>
           ))}
         </motion.div>
@@ -80,61 +71,11 @@ const Products = (props: IProps) => {
           whileInView="visible"
           viewport={{ once: true, amount: 0.1 }}
         >
-          {products.map((product, index) => (
-            <motion.div
-              key={index}
-              className="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100 group"
-              variants={fadeInUp}
-              whileHover={{ y: -10 }}
-            >
-              <div className="relative h-56 overflow-hidden">
-                <Image
-                  src={product.image || `${process.env.NEXT_PUBLIC_IMAGE_URL}/images/img1.jpg`}
-                  alt={product.name}
-                  fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-110"
-                />
-
-                {product.badge && (
-                  <div className="absolute top-4 left-4 bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-full">
-                    {product.badge}
-                  </div>
-                )}
-
-                <div className="absolute inset-0 bg-black bg-opacity-20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                  <motion.button
-                    className="w-10 h-10 bg-white rounded-full flex items-center justify-center text-red-600 mx-2"
-                    whileHover={{ scale: 1.1 }}
-                    whileTap={{ scale: 0.9 }}
-                  >
-                    <ShoppingCart size={18} />
-                  </motion.button>
-                  <motion.button
-                    className="w-10 h-10 bg-white rounded-full flex items-center justify-center text-red-600 mx-2"
-                    whileHover={{ scale: 1.1 }}
-                    whileTap={{ scale: 0.9 }}
-                  >
-                    <Heart size={18} />
-                  </motion.button>
-                </div>
-              </div>
-              <div className="p-5">
-                <h3 className="text-xl font-semibold mb-2">{product.name}</h3>
-                <p className="text-gray-600 mb-4 text-sm">{product.description}</p>
-                <div className="flex justify-between items-center">
-                  <span className="text-red-600 font-semibold hover:cursor-pointer">{product.price}</span>
-                  <motion.button
-                    className="p-2 rounded-full bg-red-50 text-red-600 hover:bg-red-100 hover:cursor-pointer"
-                    whileHover={{ scale: 1.1 }}
-                    whileTap={{ scale: 0.9 }}
-                  >
-                    <ShoppingCart size={18} />
-                  </motion.button>
-                </div>
-              </div>
-            </motion.div>
+          {products && products.map((product, index) => (
+            <CardProduct key={index} product={product} />
           ))}
         </motion.div>
+
 
         <motion.div
           className="text-center mt-12"

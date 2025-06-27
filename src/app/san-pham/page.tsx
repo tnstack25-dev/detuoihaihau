@@ -6,7 +6,6 @@ import { customFetchAPIs } from "@/utils/custom.fetch"
 
 
 const ProductPage = async () => {
-
   const fetchListCategories = await customFetchAPIs<ICategory[]>({
     url: `${process.env.NEXT_PUBLIC_API_URL}/wp-json/wc/v3/products/categories`,
     method: 'GET',

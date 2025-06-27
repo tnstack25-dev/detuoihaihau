@@ -10,6 +10,7 @@ import AppFooter from "@/components/app.footer";
 import ContactButtons from "@/components/button/contact.button";
 import BackToTopButton from "@/components/button/back.totop.button";
 import { ProductContextProvider } from "@/context/product.context";
+import { HomeContextProvider } from "@/context/home.context";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -115,17 +116,19 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <AppContextProvider>
-          <PostContextProvider>
-            <ProductContextProvider>
-              <div className="">
-                <AppHeader />
-                {children}
-                <AppFooter />
-                <ContactButtons />
-                <BackToTopButton />
-              </div>
-            </ProductContextProvider>
-          </PostContextProvider>
+          <HomeContextProvider>
+            <PostContextProvider>
+              <ProductContextProvider>
+                <div className="">
+                  <AppHeader />
+                  {children}
+                  <AppFooter />
+                  <ContactButtons />
+                  <BackToTopButton />
+                </div>
+              </ProductContextProvider>
+            </PostContextProvider>
+          </HomeContextProvider>
         </AppContextProvider>
         <Script
           id="json-ld-script"

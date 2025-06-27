@@ -38,7 +38,7 @@ const AppHeader = () => {
             {[
               { name: "Trang chủ", href: "#home" },
               { name: "Giới thiệu", href: "#about" },
-              { name: "Sản phẩm", href: "#products" },
+              { name: "Sản phẩm", href: "/san-pham" },
               { name: "Đánh giá", href: "#testimonials" },
               { name: "Liên hệ", href: "#contact" },
               { name: "Bài viết", href: "/tin-tuc" },
