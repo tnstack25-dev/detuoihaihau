@@ -1,4 +1,5 @@
 'use client'
+import { customFetchAPIs } from '@/utils/custom.fetch'
 import { motion } from 'framer-motion'
 import { AlertCircle, Building, CheckCircle, Mail, MessageSquare, Phone, Send, User } from 'lucide-react'
 import { useState } from 'react'
@@ -45,9 +46,23 @@ const ContactForm = () => {
 
     // Simulate form submission
     try {
-      await new Promise((resolve) => setTimeout(resolve, 2000))
-      console.log('🚀 ~ ContactForm ~ formData:', formData)
-      setSubmitStatus("success")
+      const res = await customFetchAPIs<{ message: string, status: number }>({
+        url: '/api/send-email',
+        method: 'POST',
+        body: {
+          to: 'detuoihaihau@gmail.com',
+          subject: 'Khách hàng liên hệ',
+          text: `Email: ${formData.email}\nNội dung: ${formData.message}`,
+          html: `<p><strong>Email:</strong> ${formData.email}</p><p><strong>Nội dung:</strong> ${formData.message}</p>`,
+        }
+      })
+
+      if (res && res.status === 200) {
+        setSubmitStatus("success");
+      } else {
+        setSubmitStatus("error");
+      }
+
       setFormData({
         name: "",
         email: "",

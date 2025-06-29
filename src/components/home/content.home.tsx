@@ -2,7 +2,7 @@
 import { useRef, useEffect } from "react"
 import Feedbacks from "@/components/home/feedbacks"
 import ProductsHome from "@/components/home/products.home"
-import Contact from "@/components/home/contact"
+import ContactHome from "@/components/home/contact.home"
 import About from "@/components/home/about"
 import Features from "@/components/home/features"
 import HeroHome from "@/components/home/hero.home"
@@ -81,7 +81,7 @@ const ContentHome = (props: IProps) => {
       <Feedbacks sectionRefs={sectionRefs} />
 
       {/* Contact Section with scroll animation */}
-      <Contact />
+      <ContactHome />
     </div>
   )
 }
