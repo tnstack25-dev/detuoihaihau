@@ -9,7 +9,7 @@ interface IProps {
   sectionRefs: SectionRefs
 }
 
-const Hero = (props: IProps) => {
+const HeroHome = (props: IProps) => {
   const { sectionRefs } = props
 
   return (
@@ -134,4 +134,4 @@ const Hero = (props: IProps) => {
   )
 }
 
-export default Hero
+export default HeroHome

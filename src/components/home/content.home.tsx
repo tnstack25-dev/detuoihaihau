@@ -1,11 +1,11 @@
 "use client"
 import { useRef, useEffect } from "react"
-import Feedbacks from "@/components/feedbacks"
-import Products from "@/components/products"
-import Contact from "@/components/contact"
-import About from "@/components/about"
-import Features from "@/components/features"
-import Hero from "@/components/hero"
+import Feedbacks from "@/components/home/feedbacks"
+import ProductsHome from "@/components/home/products.home"
+import Contact from "@/components/home/contact"
+import About from "@/components/home/about"
+import Features from "@/components/home/features"
+import HeroHome from "@/components/home/hero.home"
 import { useAppContext } from "@/context/app.context"
 import { ICategory, IProduct } from "@/types/product"
 import { useHomeContext } from "@/context/home.context"
@@ -66,7 +66,7 @@ const ContentHome = (props: IProps) => {
   return (
     <div>
       {/* Hero Section with animation */}
-      <Hero sectionRefs={sectionRefs} />
+      <HeroHome sectionRefs={sectionRefs} />
 
       {/* Features Section with scroll animation */}
       <Features />
@@ -75,13 +75,13 @@ const ContentHome = (props: IProps) => {
       <About sectionRefs={sectionRefs} />
 
       {/* Products Section with scroll animation */}
-      <Products sectionRefs={sectionRefs} />
+      <ProductsHome sectionRefs={sectionRefs} />
 
       {/* Testimonials Section with scroll animation */}
       <Feedbacks sectionRefs={sectionRefs} />
 
       {/* Contact Section with scroll animation */}
-      <Contact sectionRefs={sectionRefs} />
+      <Contact />
     </div>
   )
 }

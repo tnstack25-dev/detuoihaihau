@@ -33,7 +33,7 @@ const PhoneCTAButton = () => {
               whileTap={{ scale: 0.97 }}
               onClick={() => window.open("tel:0388700628", "_self")}
             >
-              Gọi ngay: 0388700628
+              Gọi ngay: 0388 700 628
             </motion.button>
           </motion.div>
         )}

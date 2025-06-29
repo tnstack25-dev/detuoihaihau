@@ -31,7 +31,7 @@ export default function ZaloCTAButton() {
               className="w-full bg-blue-500 hover:bg-blue-600 text-white py-2 rounded-lg transition-colors cursor-pointer"
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
-              onClick={() => window.open("https://zalo.me/0363560798", "_self")}
+              onClick={() => window.open("https://zalo.me/0388700628", "_self")}
             >
               Nhắn tin ngay
             </motion.button>

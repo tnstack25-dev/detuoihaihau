@@ -8,13 +8,7 @@ import Link from 'next/link'
 import { useState } from 'react'
 import { z } from 'zod'
 
-
-interface IProps {
-  sectionRefs: SectionRefs
-}
-
-const Contact = (props: IProps) => {
-  const { sectionRefs } = props
+const Contact = () => {
   const scrollAnimation = useScrollAnimation()
   const { ref } = scrollAnimation
   const [isLoading, setIsLoading] = useState(false)
@@ -89,7 +83,7 @@ const Contact = (props: IProps) => {
   }
 
   return (
-    <section id="contact" className="py-20 bg-white" ref={sectionRefs.contact}>
+    <section id="contact" className="py-20 bg-white">
       <div className="container mx-auto px-4">
         <motion.div className="text-center mb-12" {...scrollAnimation} ref={ref as React.Ref<HTMLDivElement>}>
           <div className="inline-block px-4 py-1 bg-red-100 text-red-600 rounded-full text-sm font-medium mb-2">

@@ -1,4 +1,5 @@
 import { IBlogPost } from '@/types/post';
+import { IProduct } from '@/types/product';
 import { customFetchAPIs } from '@/utils/custom.fetch'
 import type { MetadataRoute } from 'next'
 
@@ -13,6 +14,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ]
 
+  // Fetch blog posts
   const fetchListBlogs = await customFetchAPIs<IBlogPost[]>({
     url: `${process.env.NEXT_PUBLIC_API_URL}/wp-json/wp/v2/posts`,
     method: 'GET',
@@ -27,5 +29,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     };
   });
 
-  return [...static_sitemap, ...dynamicPostRoutes]
+  // Fetch products
+  const fetchListProducts = await customFetchAPIs<IProduct[]>({
+    url: `${process.env.NEXT_PUBLIC_API_URL}/wp-json/wc/v3/products`,
+    method: 'GET',
+  }) || []
+
+  const dynamicProductRoutes = fetchListProducts.map(product => ({
+    url: `${process.env.NEXT_PUBLIC_API_URL}/products/${product.slug}-${product.id}.html`,
+    lastModified: product.date_modified ? new Date(product.date_modified) : undefined,
+    changeFrequency: 'weekly' as const,
+    priority: 0.7,
+  }))
+
+  return [...static_sitemap, ...dynamicPostRoutes, ...dynamicProductRoutes]
 }

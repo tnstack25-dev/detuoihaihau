@@ -2,14 +2,14 @@ import { useScrollAnimation } from '@/hooks/useScrollAnimation'
 import { ChevronRight } from "lucide-react"
 import { motion } from "framer-motion"
 import Link from "next/link"
-import CardProduct from './product/card.product'
+import CardProduct from '../product/card.product'
 import { useHomeContext } from '@/context/home.context'
 
 interface IProps {
   sectionRefs: SectionRefs
 }
 
-const Products = (props: IProps) => {
+const ProductsHome = (props: IProps) => {
   const { sectionRefs } = props
   const { categories, products } = useHomeContext()
 
@@ -99,4 +99,4 @@ const Products = (props: IProps) => {
   )
 }
 
-export default Products
+export default ProductsHome

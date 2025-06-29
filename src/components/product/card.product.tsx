@@ -1,10 +1,11 @@
 'use client'
 import { IProduct } from "@/types/product"
-import { formatPrice, randomNumber } from "@/utils/utils"
+import { formatPrice } from "@/utils/utils"
 import { motion } from "framer-motion"
 import { Eye, Heart, ShoppingCart, Star } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
+import { useMemo } from "react"
 
 interface IProps {
   product: IProduct,
@@ -15,6 +16,11 @@ interface IProps {
 
 const CardProduct = (props: IProps) => {
   const { product, viewMode = "grid", favorites, toggleFavorite } = props
+
+  const getRandomNumber = useMemo(() => {
+    const random = Math.floor(Math.random() * 1000) + 1
+    return random
+  }, [])
 
   return (
     <motion.div
@@ -95,7 +101,7 @@ const CardProduct = (props: IProps) => {
             ))}
           </div>
           <span className="text-sm text-gray-600 ml-2">
-            4.6 ({randomNumber()})
+            4.6 ({getRandomNumber})
           </span>
           {/* <span className="text-sm text-gray-500 ml-auto">1kg</span> */}
         </div>

@@ -1,4 +1,4 @@
-import AppHeader from "@/components/app.header"
+import AppHeader from "@/components/app/app.header"
 import FormBlog from "@/components/blog/form.blog"
 import FeaturedBlog from "@/components/blog/featured.blog"
 import RecentBlog from "@/components/blog/recent.blog"

@@ -43,6 +43,6 @@ export const estimateReadingTime = (content: string, wordsPerMinute = 200): stri
 }
 
 
-export const randomNumber = (min = 50, max = 500) => {
-  return Math.floor(Math.random() * (max - min + 1)) + min;
-}
+// export const randomNumber = (min = 50, max = 500) => {
+//   return Math.floor(Math.random() * (max - min + 1)) + min;
+// }
