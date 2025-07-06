@@ -8,7 +8,7 @@ export const customFetchAPIs = async <T>(props: IRequest) => {
     queryParams = {},
     useCredentials = false,
     headers = {},
-    nextOption = {},
+    nextOptions = {},
   } = props;
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -17,7 +17,7 @@ export const customFetchAPIs = async <T>(props: IRequest) => {
     // by default setting the content-type to be json type
     headers: new Headers({ "content-type": "application/json", "Accept": "application/json", ...headers }),
     body: body ? JSON.stringify(body) : null,
-    ...nextOption,
+    ...nextOptions,
   };
   if (useCredentials) options.credentials = "include";
 

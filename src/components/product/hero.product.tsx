@@ -1,6 +1,7 @@
 'use client'
 import { motion } from "framer-motion"
 import { Award, Clock, MapPin, Sparkles } from "lucide-react"
+import { memo } from "react"
 
 const HeroProduct = () => {
   return (
@@ -47,4 +48,4 @@ const HeroProduct = () => {
   )
 }
 
-export default HeroProduct
+export default memo(HeroProduct)

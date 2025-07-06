@@ -5,7 +5,7 @@ import { motion } from "framer-motion"
 import { Eye, Heart, ShoppingCart, Star } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
-import { useMemo } from "react"
+import { useCallback, useMemo } from "react"
 
 interface IProps {
   product: IProduct,
@@ -14,6 +14,9 @@ interface IProps {
   toggleFavorite?: (id: number) => void
 }
 
+const STAR_COUNT = 5
+const starIndexArray = Array.from({ length: STAR_COUNT }, (_, i) => i)
+
 const CardProduct = (props: IProps) => {
   const { product, viewMode = "grid", favorites, toggleFavorite } = props
 
@@ -21,6 +24,15 @@ const CardProduct = (props: IProps) => {
     const random = Math.floor(Math.random() * 1000) + 1
     return random
   }, [])
+
+  const discountPercent = useMemo(() => {
+    if (!product.sale_price || !product.regular_price) return
+    return Math.round((1 - product.sale_price / product.regular_price) * 100)
+  }, [product.sale_price, product.regular_price])
+
+  const onToggleFav = useCallback(() => {
+    toggleFavorite?.(product.id)
+  }, [toggleFavorite, product.id])
 
   return (
     <motion.div
@@ -56,12 +68,13 @@ const CardProduct = (props: IProps) => {
         {/* Action Buttons */}
         <div className="absolute top-2 right-2 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
           <button
-            onClick={() => toggleFavorite?.(product.id)}
-            className={`p-2 rounded-full shadow-md transition-colors ${
-              favorites?.includes(product.id)
+            onClick={onToggleFav}
+            className={[
+              "p-2 rounded-full shadow-md transition-colors",
+              favorites && favorites.includes(product.id)
                 ? "bg-red-500 text-white"
-                : "bg-white text-gray-600 hover:text-red-500"
-            }`}
+                : "bg-white text-gray-600 hover:text-red-500",
+            ].join(" ")}
           >
             <Heart className="w-4 h-4" />
           </button>
@@ -71,31 +84,33 @@ const CardProduct = (props: IProps) => {
         </div>
 
         {/* Discount Badge */}
-        {product.sale_price && (
+        {discountPercent && (
           <div className="absolute bottom-2 left-2">
             <span className="bg-red-500 text-white text-xs px-2 py-1 rounded font-medium">
-              -{Math.round((1 - product.sale_price / product.price) * 100)}%
+              -{discountPercent}%
             </span>
           </div>
         )}
       </div>
 
       <div className={viewMode === "list" ? "flex-1" : "p-4"}>
-        <Link href={`/san-pham/${product.slug}-${product.id}`} className="block mb-2">
+        <Link href={`/san-pham/${product.slug}-${product.id}.html`} className="block mb-2">
           <h3 className="font-semibold text-gray-900 mb-2 line-clamp-2">{product.name}</h3>
         </Link>
-        <p className="text-sm text-gray-600 mb-3 line-clamp-2">
-          <div dangerouslySetInnerHTML={{ __html: product.description }} />
-        </p>
+        <div className="text-sm text-gray-600 mb-3 line-clamp-2">
+          <p dangerouslySetInnerHTML={{ __html: product.description }} />
+        </div>
 
         {/* Rating */}
         <div className="flex items-center mb-3">
           <div className="flex items-center">
-            {[...Array(5)].map((_, i) => (
+            {starIndexArray.map((i) => (
               <Star
                 key={i}
                 className={`w-4 h-4 ${
-                  i < Math.floor(5.6) ? "text-yellow-400 fill-current" : "text-gray-300"
+                  i < Math.floor(4)
+                    ? "text-yellow-400 fill-current"
+                    : "text-gray-300"
                 }`}
               />
             ))}
@@ -112,9 +127,9 @@ const CardProduct = (props: IProps) => {
             <span className="text-lg font-bold" style={{ color: "oklch(.577 .245 27.325)" }}>
               {formatPrice(product.price)}
             </span>
-            {product.sale_price && (
+            {product.regular_price && (
               <span className="text-sm text-gray-500 line-through ml-2">
-                {formatPrice(product.sale_price)}
+                {formatPrice(product.regular_price)}
               </span>
             )}
           </div>

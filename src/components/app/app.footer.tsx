@@ -16,9 +16,9 @@ const AppFooter = () => {
           >
             <div className="flex items-center gap-2 mb-6">
               <div className="w-10 h-10 bg-red-600 rounded-full flex items-center justify-center">
-                <span className="text-white font-bold">FM</span>
+                <span className="text-white font-bold">KHL</span>
               </div>
-              <span className="text-xl font-bold text-white">FreshMeat</span>
+              <span className="text-xl font-bold text-white">Khương Hải Linh</span>
             </div>
             <p className="text-gray-400 mb-6">
               Cung cấp thịt tươi sống chất lượng cao, đảm bảo vệ sinh an toàn thực phẩm.

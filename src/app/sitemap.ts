@@ -36,7 +36,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }) || []
 
   const dynamicProductRoutes = fetchListProducts.map(product => ({
-    url: `${process.env.NEXT_PUBLIC_API_URL}/products/${product.slug}-${product.id}.html`,
+    url: `${process.env.NEXT_PUBLIC_API_URL}/san-pham/${product.slug}-${product.id}`,
     lastModified: product.date_modified ? new Date(product.date_modified) : undefined,
     changeFrequency: 'weekly' as const,
     priority: 0.7,

@@ -6,16 +6,11 @@ export default function manifest(): MetadataRoute.Manifest {
     short_name: "Dê tươi KHL",
     description: "Dê tươi Khương Hải Linh chuyên cung cấp thịt dê tươi ngon, sạch, đảm bảo chất lượng từ trang trại đến bàn ăn.",
     icons: [
-      // {
-      //   src: "/icons/icon-192x192.png",
-      //   sizes: "192x192",
-      //   type: "image/png",
-      // },
-      // {
-      //   src: "/icons/icon-512x512.png",
-      //   sizes: "512x512",
-      //   type: "image/png",
-      // }
+      {
+        src: "/icons/logo.png",
+        sizes: "500x500",
+        type: "image/png",
+      },
     ],
 
     theme_color: "#fff",

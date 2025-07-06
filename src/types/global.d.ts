@@ -17,7 +17,7 @@ declare global {
     queryParams?: any;
     useCredentials?: boolean;
     headers?: any;
-    nextOption?: any;
+    nextOptions?: any;
   }
 
   // Data type for image in WordPress

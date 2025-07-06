@@ -5,7 +5,7 @@ import Link from "next/link"
 
 const CtaAbout = () => {
   return (
-    <section className="py-16 bg-orange-500 text-white">
+    <section className="py-16 bg-gradient-to-r from-orange-600 to-red-600 text-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
           <h2 className="text-3xl font-bold mb-4">Sẵn sàng trải nghiệm sản phẩm của chúng tôi?</h2>

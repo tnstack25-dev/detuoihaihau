@@ -9,6 +9,8 @@ import { priceRanges } from "@/utils/product.mock"
 import { ICategory } from "@/types/product"
 import { IProduct } from "@/types/product"
 import { useProductContext } from "@/context/product.context"
+import Pagination from "./pagination"
+import { useRouter, useSearchParams } from "next/navigation"
 
 interface IProps {
   listCategories: ICategory[]
@@ -28,6 +30,10 @@ const ContentProduct = (props: IProps) => {
   const [showFilters, setShowFilters] = useState<boolean>(false)
   const [favorites, setFavorites] = useState<number[]>([])
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid")
+
+  const router = useRouter()
+  const searchParams = useSearchParams();
+  const per_page = Number(searchParams.get('limit') || '9');
 
   const filteredProducts = useMemo(() => {
     const filtered = listProducts.filter((product) => {
@@ -61,6 +67,14 @@ const ContentProduct = (props: IProps) => {
 
   const toggleFavorite = (productId: number) => {
     setFavorites((prev) => (prev.includes(productId) ? prev.filter((id) => id !== productId) : [...prev, productId]))
+  }
+
+  const handlePaginateChange = (page: number) => {
+    console.log("Change to page:", page)
+  }
+
+  const handleChangePerPage = (itemsPerPage: number) => {
+    router.push(`/san-pham?page=1&limit=${itemsPerPage}`)
   }
 
   useEffect(() => {
@@ -150,6 +164,16 @@ const ContentProduct = (props: IProps) => {
               </button>
             </div>
           )}
+
+
+          <Pagination
+            currentPage={1}
+            totalPages={Math.ceil(filteredProducts.length / per_page)}
+            totalItems={filteredProducts.length}
+            itemsPerPage={per_page}
+            onPageChange={handlePaginateChange}
+            onItemsPerPageChange={handleChangePerPage}
+          />
         </div>
       </div>
     </div>

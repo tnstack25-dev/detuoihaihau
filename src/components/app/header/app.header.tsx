@@ -5,18 +5,20 @@ import { Menu, Phone, X, ArrowRight } from "lucide-react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useEffect } from "react"
+import CartHeader from "./cart.header"
 
 const navigationItems = [
   { name: "Trang chủ", href: "/", key: "home" },
   { name: "Giới thiệu", href: "/gioi-thieu", key: "gioi-thieu" },
   { name: "Sản phẩm", href: "/san-pham", key: "san-pham" },
   { name: "Liên hệ", href: "/lien-he", key: "lien-he" },
-  { name: "Bài viết", href: "/tin-tuc", key: "tin-tuc" },
+  { name: "Tin tức", href: "/tin-tuc", key: "tin-tuc" },
 ]
 
 const AppHeader = () => {
   const { activeHeader, setActiveHeader, scrollHomePage, isMenuOpen, setIsMenuOpen } = useAppContext()
   const pathname = usePathname()
+
 
   const handleNavClick = (item: (typeof navigationItems)[0]) => {
     setActiveHeader(item.key)
@@ -26,6 +28,7 @@ const AppHeader = () => {
   const isActive = (item: (typeof navigationItems)[0]) => {
     return activeHeader === item.key
   }
+
 
   useEffect(() => {
     const activeItem = navigationItems.find(item => item.href === pathname)
@@ -90,16 +93,10 @@ const AppHeader = () => {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-4 z-20">
-          <Link
-            href="tel:0388700628"
-            className="hidden md:flex items-center gap-2 text-red-600 hover:text-red-700 transition-colors"
-          >
-            <Phone size={18} />
-            <span className="font-medium">0388 700 628</span>
-          </Link>
 
-          {/* Mobile menu button */}
+        {/* Mobile menu button */}
+        <div className="flex items-center gap-4 z-20">
+          <CartHeader />
           <motion.button
             className="md:hidden p-2 rounded-full bg-red-50 text-red-600 z-20"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
@@ -122,7 +119,7 @@ const AppHeader = () => {
             transition={{ duration: 0.3 }}
             className="md:hidden fixed inset-0 bg-white z-10 pt-20"
           >
-            <div className="container mx-auto px-4">
+            <div className="container mx-auto px-4 bg-white shadow-lg rounded-lg">
               <ul className="flex flex-col space-y-4 py-6">
                 {navigationItems.map((item, index) => (
                   <motion.li

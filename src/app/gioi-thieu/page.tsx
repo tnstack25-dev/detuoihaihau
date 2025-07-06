@@ -7,9 +7,7 @@ import HeroAbout from "@/components/about/hero.about"
 import CtaAbout from "@/components/about/cta.about"
 
 
-
 const AboutPage = () => {
-
 
   return (
     <div className="min-h-screen bg-gray-50 pt-[72px]">
@@ -27,7 +25,6 @@ const AboutPage = () => {
 
       {/* Testimonials Section */}
       <TestimonialsAbout />
-
 
       {/* CTA Section */}
       <CtaAbout />

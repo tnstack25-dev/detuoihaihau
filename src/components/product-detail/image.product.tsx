@@ -27,6 +27,7 @@ const ImageProduct = () => {
             src={product?.images?.[selectedImageIndex]?.src || "/placeholder.svg"}
             alt={product?.images?.[selectedImageIndex]?.alt || "Product Image"}
             fill
+            sizes="auto"
             className="object-cover"
           />
 

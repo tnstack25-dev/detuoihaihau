@@ -6,6 +6,10 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [
       {
+        source: '/san-pham/:slug*.html',
+        destination: '/san-pham/:slug*',
+      },
+      {
         source: '/:slug*.html',
         destination: '/post/:slug*.html',
       },

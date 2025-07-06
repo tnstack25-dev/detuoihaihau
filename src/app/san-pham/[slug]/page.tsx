@@ -6,11 +6,66 @@ import ImageProduct from "@/components/product-detail/image.product"
 import InfoProduct from "@/components/product-detail/info.product"
 import { customFetchAPIs } from "@/utils/custom.fetch"
 import { IProduct, IReviews, IVariant } from "@/types/product"
+import { Metadata } from "next"
 
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params
+  const parseId = (slug?.split('.html')[0])?.split('-') ?? []
+  const id = parseId[parseId.length - 1]
+
+  // 1. Lấy dữ liệu sản phẩm từ API hoặc database
+  const product = await customFetchAPIs<IProduct>({
+    url: `${process.env.NEXT_PUBLIC_API_URL}/wp-json/wc/v3/products/${id}`,
+    method: 'GET',
+  })
+  // const product = await getProductBySlug(slug)
+  if (!product) {
+    return {
+      title: 'Sản phẩm không tìm thấy',
+      description: 'Không tìm thấy sản phẩm bạn yêu cầu.',
+    }
+  }
+
+  const stripHtml = (html: string): string => html.replace(/<[^>]*>?/gm, '').trim()
+
+  const title = `${product.name} – Dê tươi Hải Hậu – Khương Hải Linh`
+  const description = stripHtml(product.short_description) ||
+    `Mua ${product.name}, dê tươi Hải Hậu – Khương Hải Linh: ngon, bổ dưỡng và an toàn.`
+  const keywords = [
+    product.name,
+    'dê tươi Hải Hậu',
+    'Khương Hải Linh',
+    product.categories?.map(category => category.name).join(', '),
+  ]
+    .filter(Boolean)
+    .join(', ')
+
+  return {
+    title,
+    description,
+    keywords,
+    openGraph: {
+      title,
+      description,
+      type: 'website',
+      images: [
+        `${process.env.NEXT_PUBLIC_API_URL}/${product.images?.[0]?.src}`,
+      ],
+      url: `${process.env.NEXT_PUBLIC_SITE_URL}/san-pham/${slug}.html`,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [`${process.env.NEXT_PUBLIC_API_URL}/${product.images?.[0]?.src}`],
+    }
+  }
+}
 
 const ProductDetailPage = async ({ params } : { params: Promise<{ slug: string }> }) => {
   const { slug } = await params
-  const parseId = slug?.split('-') ?? []
+  const parseId = (slug?.split('.html')[0])?.split('-') ?? []
   const id = parseId[parseId.length - 1]
 
   const fetchInfoProduct = await customFetchAPIs<IProduct>({

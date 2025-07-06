@@ -60,9 +60,9 @@ const DetailProduct = (props: IProps) => {
               className="prose max-w-none"
             >
               <h3 className="text-lg font-semibold text-gray-900 mb-4">Mô tả chi tiết</h3>
-              <p className="text-gray-700 leading-relaxed">
+              <div className="text-gray-700 leading-relaxed">
                 <div className="content-style" dangerouslySetInnerHTML={{ __html: product?.description ?? '' }} />
-              </p>
+              </div>
             </motion.div>
           )}
 
