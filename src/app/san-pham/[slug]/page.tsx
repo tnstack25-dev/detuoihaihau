@@ -14,12 +14,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const parseId = (slug?.split('.html')[0])?.split('-') ?? []
   const id = parseId[parseId.length - 1]
 
-  // 1. Lấy dữ liệu sản phẩm từ API hoặc database
   const product = await customFetchAPIs<IProduct>({
     url: `${process.env.NEXT_PUBLIC_API_URL}/wp-json/wc/v3/products/${id}`,
     method: 'GET',
   })
-  // const product = await getProductBySlug(slug)
+
   if (!product) {
     return {
       title: 'Sản phẩm không tìm thấy',
@@ -61,6 +60,21 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       images: [`${process.env.NEXT_PUBLIC_API_URL}/${product.images?.[0]?.src}`],
     }
   }
+}
+
+export async function generateStaticParams() {
+  const products = await customFetchAPIs<IProduct[]>({
+    url: `${process.env.NEXT_PUBLIC_API_URL}/wp-json/wc/v3/products`,
+    method: 'GET',
+    queryParams: {
+      per_page: 100,
+      page: 1,
+    },
+  })
+
+  return products.map(product => ({
+    slug: `${product.slug}-${product.id}.html`,
+  }))
 }
 
 const ProductDetailPage = async ({ params } : { params: Promise<{ slug: string }> }) => {

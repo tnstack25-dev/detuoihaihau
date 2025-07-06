@@ -9,7 +9,7 @@ interface ISearchParams {
   page: string
   limit: string
 }
-
+export const revalidate = 60;
 export async function generateMetadata(): Promise<Metadata> {
   return {
     title: 'Sản phẩm – Dê tươi Hải Hậu – Khương Hải Linh',
