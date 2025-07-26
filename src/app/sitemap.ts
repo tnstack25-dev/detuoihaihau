@@ -5,6 +5,15 @@ import type { MetadataRoute } from 'next'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
+  function formatDateLocal(dateObj: Date | string): string {
+    const date = new Date(dateObj);
+    const yyyy = date.getFullYear();
+
+    const mm = String(date.getMonth() + 1).padStart(2, '0');
+    const dd = String(date.getDate()).padStart(2, '0');
+    return `${yyyy}-${mm}-${dd}`;
+  }
+
   const static_sitemap = [
     {
       url: 'https://detuoihaihau.com',
@@ -23,7 +32,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const dynamicPostRoutes = fetchListBlogs.map((post) => {
     return {
       url: `${process.env.NEXT_PUBLIC_API_URL}/${post.slug}-${post.id}.html`,
-      lastModified: post.date ?? undefined,
+      lastModified: formatDateLocal(post.date) ?? undefined,
       changeFrequency: 'yearly' as const,
       priority: 0.5,
     };
@@ -37,7 +46,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const dynamicProductRoutes = fetchListProducts.map(product => ({
     url: `${process.env.NEXT_PUBLIC_API_URL}/san-pham/${product.slug}-${product.id}`,
-    lastModified: product.date_modified ? new Date(product.date_modified) : undefined,
+    lastModified: formatDateLocal(product.date_modified) ? formatDateLocal(new Date(product.date_modified)) : undefined,
     changeFrequency: 'weekly' as const,
     priority: 0.7,
   }))
