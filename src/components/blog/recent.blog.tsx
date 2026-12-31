@@ -5,6 +5,7 @@ import { ChevronRight, Clock, Tag } from "lucide-react"
 import Link from "next/link"
 import Image from "next/image"
 import { estimateReadingTime, formatDateToVietnamese } from "@/utils/utils"
+import { IBlogPost } from "@/types/post"
 
 
 
@@ -76,11 +77,11 @@ const RecentBlog = (props: IProps) => {
               whileHover={{ y: -5 }}
               className="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300 flex flex-col sm:flex-row"
             >
-              <Link href={`/tin-tuc/${post.slug}-${post.id}.html`} className="flex flex-col sm:flex-row w-full">
+              <Link href={`/${post.slug}-${post.id}.html`} className="flex flex-col sm:flex-row w-full">
                 <div className="relative h-48 sm:h-auto sm:w-1/3">
                   <Image
-                    src={post.featured_media.url || "/placeholder.svg"}
-                    alt={post.title}
+                    src={post?.featured_media?.url || `${process.env.NEXT_PUBLIC_API_URL}/wp-content/uploads/woocommerce-placeholder.png`}
+                    alt={post?.title}
                     fill
                     sizes="auto"
                     loading="lazy"
@@ -123,11 +124,11 @@ const RecentBlog = (props: IProps) => {
               whileHover={{ y: -5 }}
               className="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300 flex flex-col sm:flex-row"
             >
-              <Link href={`/tin-tuc/${post.slug}-${post.id}.html`} className="flex flex-col sm:flex-row w-full">
+              <Link href={`/${post.slug}-${post.id}.html`} className="flex flex-col sm:flex-row w-full">
                 <div className="relative h-48 sm:h-auto sm:w-1/3">
                   <Image
-                    src={post.featured_media.url || "/placeholder.svg"}
-                    alt={post.title}
+                    src={post?.featured_media?.url || `${process.env.NEXT_PUBLIC_API_URL}/wp-content/uploads/woocommerce-placeholder.png`}
+                    alt={post?.title}
                     fill
                     sizes="auto"
                     loading="lazy"

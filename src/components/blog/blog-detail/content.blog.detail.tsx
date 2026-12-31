@@ -2,6 +2,7 @@
 // import Image from 'next/image'
 import { motion } from "framer-motion"
 import SocialShare from './social.share'
+import { IBlogPost } from "@/types/post"
 
 interface IProps {
   infoBlog: IBlogPost
@@ -11,7 +12,7 @@ const ContentBlogDetail = (props: IProps) => {
   const { infoBlog } = props
 
   return (
-    <div className="lg:col-span-2">
+    <div className="lg:col-span-3">
       {/* <div className="flex items-center mb-8">
         <div className="relative h-12 w-12 rounded-full overflow-hidden mr-4">
           <Image
@@ -28,7 +29,8 @@ const ContentBlogDetail = (props: IProps) => {
       </div> */}
 
       <motion.div
-        className="prose prose-red max-w-none"
+        // className="prose prose-red max-w-none"
+        className="content-style"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}

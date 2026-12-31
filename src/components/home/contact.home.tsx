@@ -1,70 +1,13 @@
 'use client'
 import { useScrollAnimation } from '@/hooks/useScrollAnimation'
 import { contactItems } from '@/utils/contact.mock'
-import { customFetchAPIs } from '@/utils/custom.fetch'
 import { motion } from "framer-motion"
 import Link from 'next/link'
-import { useState } from 'react'
-import { z } from 'zod'
+import ContactForm from '../contact/contact.form'
 
-
-interface IProps {
-  sectionRefs: SectionRefs
-}
-
-const Contact = (props: IProps) => {
-  const { sectionRefs } = props
+const ContactHome = () => {
   const scrollAnimation = useScrollAnimation()
   const { ref } = scrollAnimation
-  const [isLoading, setIsLoading] = useState(false)
-
-  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    try {
-      e.preventDefault()
-      setIsLoading(true)
-      const formData = new FormData(e.currentTarget)
-
-      const fullname = formData.get("fullname")?.toString()
-      const phone = formData.get("phone")?.toString()
-      const email = formData.get("email")?.toString()
-      const content = formData.get("content")?.toString()
-
-      const isValid = schema.safeParse({ fullname, phone, email, content })
-      if (!isValid.success) {
-        const errors = isValid.error.flatten()
-        const errorMessage = errors.fieldErrors.fullname || errors.fieldErrors.phone || errors.fieldErrors.email || errors.fieldErrors.content
-        alert(errorMessage)
-        return
-      }
-      console.log('🚀 ~ onSubmit ~ isValid:', isValid)
-
-      await customFetchAPIs<IBlogPost[]>({
-        url: `${process.env.NEXT_PUBLIC_API_URL}/wp-json/cs-api/v1/send-email`,
-        method: 'POST',
-        body: {
-          to: 'detuoihaihau@gmail.com',
-          subject: 'Email từ khách hàng',
-          message: `
-          Họ và tên: ${fullname},
-          Số điện thoại: ${phone},
-          Email: ${email},
-          Nội dung: ${content}`,
-        }
-      })
-
-    } catch (error) {
-      console.log('🚀 ~ onSubmit ~ error:', error)
-    } finally {
-      setIsLoading(false)
-    }
-  }
-
-  const schema = z.object({
-    fullname: z.string().min(1, "Họ và tên không được để trống"),
-    phone: z.string().min(1, { message: "Số điện thoại không được để trống" }),
-    email: z.string().email({ message: "Email không hợp lệ" }),
-    content: z.string().min(1, { message: "Nội dung không được để trống" }),
-  })
 
   const staggerContainer = {
     hidden: { opacity: 0 },
@@ -88,7 +31,7 @@ const Contact = (props: IProps) => {
   }
 
   return (
-    <section id="contact" className="py-20 bg-white" ref={sectionRefs.contact}>
+    <section id="contact" className="py-20 bg-white">
       <div className="container mx-auto px-4">
         <motion.div className="text-center mb-12" {...scrollAnimation} ref={ref as React.Ref<HTMLDivElement>}>
           <div className="inline-block px-4 py-1 bg-red-100 text-red-600 rounded-full text-sm font-medium mb-2">
@@ -206,96 +149,7 @@ const Contact = (props: IProps) => {
             className="bg-white p-8 rounded-2xl shadow-lg border border-gray-100"
           >
             <h3 className="text-xl font-semibold mb-6">Gửi tin nhắn cho chúng tôi</h3>
-            <form className="space-y-4" onSubmit={onSubmit}>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: 0.3 }}
-                >
-                  <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">
-                    Họ và tên
-                  </label>
-                  <input
-                    type="text"
-                    id="name"
-                    name="fullname"
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent"
-                    placeholder="Nhập họ và tên"
-                  />
-                </motion.div>
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: 0.4 }}
-                >
-                  <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-1">
-                    Số điện thoại
-                  </label>
-                  <input
-                    type="tel"
-                    id="phone"
-                    name="phone"
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent"
-                    placeholder="Nhập số điện thoại"
-                  />
-                </motion.div>
-              </div>
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: 0.5 }}
-              >
-                <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
-                  Email
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent"
-                  placeholder="Nhập địa chỉ email"
-                />
-              </motion.div>
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: 0.6 }}
-              >
-                <label htmlFor="content" className="block text-sm font-medium text-gray-700 mb-1">
-                  Nội dung
-                </label>
-                <textarea
-                  id="content"
-                  rows={4}
-                  name="content"
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent"
-                  placeholder="Nhập nội dung tin nhắn"
-                ></textarea>
-              </motion.div>
-              <motion.button
-                type="submit"
-                className={`
-                  w-full ${isLoading ? 'bg-red-900' : 'bg-red-600'} text-white py-3 px-6 rounded-lg
-                  hover:${isLoading ? 'bg-red-900' : 'bg-red-700'}
-                  focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 shadow-lg
-                  ${isLoading ? 'cursor-wait' : 'cursor-pointer'}
-                `}
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: 0.7 }}
-                disabled={isLoading}
-              >
-                {isLoading ? 'Đang gửi...' : 'Gửi tin nhắn'}
-              </motion.button>
-            </form>
+            <ContactForm />
           </motion.div>
 
           {/* <iframe
@@ -313,4 +167,4 @@ const Contact = (props: IProps) => {
   )
 }
 
-export default Contact
+export default ContactHome

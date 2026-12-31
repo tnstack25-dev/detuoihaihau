@@ -5,14 +5,14 @@ export const testimonials: TestimonialItem[] = [
     comment:
       "Thịt tươi ngon, chất lượng cao. Tôi rất hài lòng với dịch vụ của cửa hàng. Nhân viên nhiệt tình, giao hàng nhanh chóng.",
     name: "Nguyễn Văn Khánh",
-    role: "Khách hàng thường xuyên",
+    role: "Khách hàng thân thiết",
     avatar: `${process.env.NEXT_PUBLIC_IMAGE_URL}/images/users/us1.png`,
   },
   {
     comment:
       "Đã mua thịt ở đây nhiều lần và luôn hài lòng với chất lượng. Thịt tươi ngon, giá cả hợp lý, dịch vụ tốt.",
     name: "Trần Thị Ngọc",
-    role: "Khách hàng thường xuyên",
+    role: "Khách hàng thân thiết",
     avatar: `${process.env.NEXT_PUBLIC_IMAGE_URL}/images/users/us1.png`,
   },
   {

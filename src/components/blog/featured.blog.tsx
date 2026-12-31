@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { motion } from "framer-motion"
 import Image from 'next/image'
 import { estimateReadingTime, formatDateToVietnamese } from '@/utils/utils'
+import { IBlogPost } from '@/types/post'
 
 interface IProps {
   fetchListBlogs: IBlogPost[]
@@ -52,10 +53,10 @@ const FeaturedBlog = (props: IProps) => {
             whileHover={{ y: -5 }}
             className="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-300"
           >
-            <Link href={`/tin-tuc/${post.slug}-${post.id}.html`} className="block">
+            <Link href={`/${post.slug}-${post.id}.html`} className="block">
               <div className="relative h-48 w-full">
                 <Image
-                  src={post?.featured_media.url || "/placeholder.svg"}
+                  src={post?.featured_media?.url || `${process.env.NEXT_PUBLIC_API_URL}/wp-content/uploads/woocommerce-placeholder.png`}
                   alt={post.title}
                   fill
                   sizes='auto'

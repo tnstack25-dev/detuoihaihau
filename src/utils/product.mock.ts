@@ -1,3 +1,4 @@
+// import { Product } from "@/components/product/content.product";
 import { ProductItem } from "@/interfaces/interfaces";
 
 export const products: ProductItem[] = [
@@ -42,4 +43,26 @@ export const products: ProductItem[] = [
     price: "Liên hệ báo giá",
     badge: "Đặc biệt",
   },
+]
+
+
+export const categories = [
+  { id: "all", name: "Tất cả", count: products.length },
+  { id: "thit-de-tuoi", name: "Thịt dê tươi", count: 5 },
+  { id: "xuong-de", name: "Xương dê", count: 1 },
+  { id: "noi-tang", name: "Nội tạng", count: 2 },
+]
+
+export const priceRanges = [
+  { id: "all", name: "Tất cả mức giá", min: 0, max: Number.POSITIVE_INFINITY },
+  { id: "under-200k", name: "Dưới 200.000đ", min: 0, max: 200000 },
+  { id: "200k-300k", name: "200.000đ - 300.000đ", min: 200000, max: 300000 },
+  { id: "above-300k", name: "Trên 300.000đ", min: 300000, max: Number.POSITIVE_INFINITY },
+]
+
+export const sortOptions = [
+  { id: "default", name: "Mặc định" },
+  { id: "price-asc", name: "Giá thấp đến cao" },
+  { id: "price-desc", name: "Giá cao đến thấp" },
+  { id: "newest", name: "Mới nhất" },
 ]
